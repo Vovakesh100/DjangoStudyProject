@@ -79,3 +79,11 @@ Scenarios are added when the matching task is done.
   2. Log in as the second user, open the profile of the first and press "Like" under the post.
   3. Open the post and press "Unlike".
 - Expected result: step 2 stays on the profile, shows "1 like" and the button now says "Unlike". Step 3 stays on the post page, shows "0 likes" and the button says "Like" again.
+
+## SC-08: Fill the site with demo data
+- Page or feature: `manage.py seed_demo`, `/`, `/people/` (TASK-12)
+- Steps:
+  1. Set `DJANGO_DEMO_PASSWORD` to a strong made-up password and run `python manage.py seed_demo` twice.
+  2. Log in as `demo` with that password.
+  3. Open the People page.
+- Expected result: both runs succeed. Step 2 shows a feed of posts with likes and comments, none of them doubled. Step 3 shows one incoming friend request, several friends and at least one person you can add.

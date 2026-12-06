@@ -13,6 +13,7 @@ The project does not start without `DJANGO_SECRET_KEY`. Names only are listed in
 | `DJANGO_SECRET_KEY` | Required. No default. Generate one: `python -c "import secrets; print(secrets.token_urlsafe(50))"` |
 | `DJANGO_DEBUG` | Debug mode is on only when this is exactly `1`. Anything else, or unset, means off. |
 | `DJANGO_ALLOWED_HOSTS` | Comma-separated host names. Required when debug is off; the project refuses to start with an empty list. |
+| `DJANGO_DEMO_PASSWORD` | Used only by `seed_demo`: the password of the `demo` account. It must pass the password validators. |
 
 With debug off, the project redirects HTTP to HTTPS, sets secure cookies, HSTS (3600 seconds, with subdomains), `nosniff`, `Referrer-Policy: same-origin` and `X-Frame-Options: DENY`.
 
@@ -29,6 +30,16 @@ python manage.py runserver
 ```
 
 For local development set `DJANGO_DEBUG=1` and `DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1` in `.env`. Open http://127.0.0.1:8000/
+
+## Demo data
+
+Set `DJANGO_DEMO_PASSWORD` in `.env`, load it as above, then:
+
+```bash
+python manage.py seed_demo
+```
+
+It creates the `demo` account and invented users with profiles, posts, comments, likes, friends of `demo` and one pending friend request. Only `demo` can log in, and no account is staff. It is safe to run again: nothing is duplicated, and the `demo` password is reset to the variable's value.
 
 ## Checks
 
