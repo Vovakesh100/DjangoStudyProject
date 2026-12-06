@@ -161,12 +161,12 @@ Checks required for every PR (from `CLAUDE.md`): `python manage.py check --deplo
   - [x] A test runs the command.
 
 ## TASK-13: Demo mode and deployment
-- Status: todo
+- Status: in progress
 - Role: Developer
 - Branch: task/task-13-demo
 - Goal: Registration can be closed for a public demo, and the demo is deployed.
 - Acceptance criteria:
-  - [ ] Registration is closed in production unless `DJANGO_REGISTRATION_OPEN` is `1`.
+  - [x] Registration is closed in production unless `DJANGO_REGISTRATION_OPEN` is `1`.
   - [ ] The owner has chosen the hosting service and approved its dependencies.
   - [ ] The demo is reachable and its data can be reset.
 

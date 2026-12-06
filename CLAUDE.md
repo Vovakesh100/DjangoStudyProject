@@ -10,7 +10,7 @@ Portfolio demo: synthetic data only. No real people, no real personal data, no r
 
 ## Current state
 
-- Django 6.0.2 (`requirements.txt`), Python 3.12 or newer.
+- Django 6.0.11 (`requirements.txt`), Python 3.12 or newer.
 - One app, `main`, with two template pages (`/` and `/new`) on a shared layout and a navigation include.
 - Security settings are read from the environment, each page has one `<title>`, tests exist and the design from `docs/DESIGN.md` is applied.
 - No models yet. The approved design and plan are in `docs/superpowers/`.
@@ -111,7 +111,7 @@ These rules apply to every role. A PR that breaks one of them is rejected.
 
 ## Approved dependencies
 
-- Runtime: `Django==6.0.2`.
+- Runtime: `Django==6.0.11`.
 - Development only: `ruff`, `pip-audit`.
 
 Any other dependency needs owner approval first. When it is approved, the Tech Lead adds it to this list in the same PR.

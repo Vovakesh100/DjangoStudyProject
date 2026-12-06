@@ -14,6 +14,8 @@ Entry format:
 
 Scenarios are added when the matching task is done.
 
+Scenarios that register users need registration open: `DJANGO_DEBUG=1` or `DJANGO_REGISTRATION_OPEN=1`.
+
 ## SC-01: Register, log out and log in
 - Page or feature: `/accounts/register/`, `/accounts/login/` (TASK-05)
 - Steps:
@@ -87,3 +89,11 @@ Scenarios are added when the matching task is done.
   2. Log in as `demo` with that password.
   3. Open the People page.
 - Expected result: both runs succeed. Step 2 shows a feed of posts with likes and comments, none of them doubled. Step 3 shows one incoming friend request, several friends and at least one person you can add.
+
+## SC-09: Close registration
+- Page or feature: `/accounts/register/`, `/accounts/login/` (TASK-13)
+- Steps:
+  1. On the deployed HTTPS demo, with `DJANGO_REGISTRATION_OPEN` unset (locally the automated tests cover this: `runserver` has no HTTPS and debug mode keeps registration open).
+  2. Open the login page.
+  3. Open `/accounts/register/`.
+- Expected result: step 2 shows no "Register" link and an existing account can still log in. Step 3 shows "Not Found".

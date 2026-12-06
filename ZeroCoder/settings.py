@@ -42,6 +42,9 @@ if not DEBUG and not ALLOWED_HOSTS:
         'when DJANGO_DEBUG is not "1".'
     )
 
+# Anyone can create an account in local development; a public demo has to opt in.
+REGISTRATION_OPEN = DEBUG or os.environ.get('DJANGO_REGISTRATION_OPEN') == '1'
+
 
 # Application definition
 
@@ -78,6 +81,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'main.context_processors.registration',
             ],
         },
     },
