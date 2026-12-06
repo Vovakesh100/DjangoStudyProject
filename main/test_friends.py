@@ -99,6 +99,10 @@ class FriendTests(SecureTestCase):
         response = self.act('friend_request', 'bob', HTTP_REFERER='https://example.com/')
         self.assertEqual(response.url, reverse('profile', args=['bob']))
 
+    def test_bare_word_referer_is_not_a_view_name(self):
+        response = self.act('friend_request', 'bob', HTTP_REFERER='abc')
+        self.assertEqual((response.status_code, response.url), (302, 'abc'))
+
     def test_people_excludes_self_staff_and_inactive(self):
         User.objects.create_user('staffer', password=PASSWORD, is_staff=True)
         User.objects.create_user('gone', password=PASSWORD, is_active=False)

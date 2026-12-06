@@ -1,5 +1,6 @@
 from django.contrib.auth.models import User
-from django.db import IntegrityError
+from django.db import IntegrityError, connection
+from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 
 from .models import Comment, Like, Post
@@ -61,6 +62,12 @@ class LikeTests(SecureTestCase):
             response = self.client.post(url, {'next': '/users/bob/'})
             self.assertRedirects(response, '/users/bob/', fetch_redirect_response=False)
 
+    def test_bare_word_next_is_not_a_view_name(self):
+        for url in (self.like_url, self.unlike_url):
+            for target in ('abc', 'logout'):
+                response = self.client.post(url, {'next': target})
+                self.assertEqual((response.status_code, response.url), (302, target))
+
     def test_external_next_is_ignored(self):
         response = self.client.post(reverse('post_like', args=[self.post.pk]),
                                     {'next': 'https://evil.example/'})
@@ -98,3 +105,17 @@ class LikeTests(SecureTestCase):
     def test_rejected_comment_page_does_not_send_a_post_only_url_as_next(self):
         response = self.client.post(reverse('comment_create', args=[self.post.pk]), {'text': ''})
         self.assertContains(response, 'name="next" value=""')
+
+    def test_feed_does_not_query_per_liked_post(self):
+        self.client.force_login(self.bob)
+        with CaptureQueriesContext(connection) as before:
+            self.client.get(reverse('index'))
+        for text in ('a', 'b', 'c'):
+            post = Post.objects.create(author=self.bob, text=text)
+            for user in (self.alice, self.bob):
+                Like.objects.create(post=post, user=user)
+                Comment.objects.create(post=post, author=user, text=text)
+        with CaptureQueriesContext(connection) as after:
+            response = self.client.get(reverse('index'))
+        self.assertContains(response, '2 likes', count=3)
+        self.assertEqual(len(after), len(before))

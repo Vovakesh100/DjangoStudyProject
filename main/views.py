@@ -7,7 +7,7 @@ from django.contrib.auth.models import User
 from django.core.paginator import Paginator
 from django.db import IntegrityError, transaction
 from django.db.models import Q
-from django.http import Http404
+from django.http import Http404, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.debug import sensitive_post_parameters
@@ -99,7 +99,7 @@ def _after_like(request, pk):
     form = NextForm(request.POST)
     url = form.cleaned_data['next'] if form.is_valid() else ''
     if url_has_allowed_host_and_scheme(url, {request.get_host()}, request.is_secure()):
-        return redirect(url)
+        return HttpResponseRedirect(url)
     return redirect('post_detail', pk)
 
 
@@ -166,7 +166,7 @@ def people(request):
 def _back(request, username):
     referer = request.META.get('HTTP_REFERER')
     if url_has_allowed_host_and_scheme(referer, {request.get_host()}, request.is_secure()):
-        return redirect(referer)
+        return HttpResponseRedirect(referer)
     return redirect('profile', username)
 
 
