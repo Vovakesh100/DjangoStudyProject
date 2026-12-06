@@ -13,15 +13,15 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_POST, require_safe
 
-from .forms import PostForm, ProfileForm
-from .models import Friendship, Post, Profile, friend_ids
+from .forms import CommentForm, PostForm, ProfileForm
+from .models import Comment, Friendship, Post, Profile, friend_ids
 
 
 @login_required
 @require_safe
 def index(request):
     authors = friend_ids(request.user) | {request.user.pk}
-    posts = Post.objects.filter(author__in=authors).select_related('author__profile')
+    posts = Post.objects.filter(author__in=authors).for_display()
     page_obj = Paginator(posts, 20).get_page(request.GET.get('page'))
     return render(request, 'main/feed.html', {'page_obj': page_obj, 'form': PostForm()})
 
@@ -39,7 +39,7 @@ def register(request):
 @require_safe
 def profile(request, username):
     shown = get_object_or_404(Profile.objects.select_related('user'), user__username=username)
-    posts = shown.user.posts.select_related('author__profile')
+    posts = shown.user.posts.for_display()
     return render(request, 'main/profile.html',
                   {'profile': shown, 'posts': posts, 'form': PostForm(),
                    'relation': _relations(request.user).get(shown.user_id)})
@@ -66,8 +66,33 @@ def post_create(request):
 @login_required
 @require_safe
 def post_detail(request, pk):
-    post = get_object_or_404(Post.objects.select_related('author__profile'), pk=pk)
-    return render(request, 'main/post_detail.html', {'post': post})
+    return _render_post(request, pk, CommentForm())
+
+
+def _render_post(request, pk, form):
+    post = get_object_or_404(Post.objects.for_display(), pk=pk)
+    return render(request, 'main/post_detail.html',
+                  {'post': post, 'comments': post.comments.select_related('author__profile'),
+                   'form': form})
+
+
+@login_required
+@require_POST
+def comment_create(request, pk):
+    post = get_object_or_404(Post, pk=pk)
+    form = CommentForm(request.POST, instance=Comment(post=post, author=request.user))
+    if form.is_valid():
+        form.save()
+        return redirect('post_detail', pk)
+    return _render_post(request, pk, form)
+
+
+@login_required
+@require_POST
+def comment_delete(request, pk):
+    comment = get_object_or_404(Comment, pk=pk, author=request.user)
+    comment.delete()
+    return redirect('post_detail', comment.post_id)
 
 
 @login_required

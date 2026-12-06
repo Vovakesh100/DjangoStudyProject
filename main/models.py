@@ -1,6 +1,6 @@
 from django.contrib.auth.models import User
 from django.db import models
-from django.db.models import F, Q
+from django.db.models import Count, F, Q
 from django.db.models.functions import Greatest, Least
 from django.db.models.signals import post_save
 from django.dispatch import receiver
@@ -28,13 +28,37 @@ def create_profile(sender, instance, created, raw, **kwargs):
         Profile.objects.create(user=instance)
 
 
+class PostQuerySet(models.QuerySet):
+    def for_display(self):
+        """Everything _post.html needs, without per-post queries."""
+        # Meta.ordering is dropped from grouped queries, so order explicitly.
+        return (self.select_related('author__profile')
+                .annotate(comment_count=Count('comments', distinct=True))
+                .order_by(*self.model._meta.ordering))
+
+
 class Post(models.Model):
     author = models.ForeignKey(User, on_delete=models.CASCADE, related_name='posts')
     text = models.TextField(max_length=2000)
     created_at = models.DateTimeField(auto_now_add=True)
 
+    objects = PostQuerySet.as_manager()
+
     class Meta:
         ordering = ('-created_at', '-id')
+
+    def __str__(self):
+        return f'{self.author.username}: {self.text[:30]}'
+
+
+class Comment(models.Model):
+    post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name='comments')
+    author = models.ForeignKey(User, on_delete=models.CASCADE, related_name='comments')
+    text = models.CharField(max_length=500)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ('created_at', 'id')
 
     def __str__(self):
         return f'{self.author.username}: {self.text[:30]}'

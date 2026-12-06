@@ -5,4 +5,28 @@
 {% block content %}
     <h1>Post</h1>
     {% include 'main/_post.html' %}
+    <h2>Comments</h2>
+    {% for comment in comments %}
+    <article>
+        <p>
+            <a href="{% url 'profile' comment.author.username %}">{{ comment.author.profile.display_name|default:comment.author.username }}</a>
+            &middot;
+            <time datetime="{{ comment.created_at|date:'c' }}">{{ comment.created_at|date:'j M Y, H:i' }} UTC</time>
+        </p>
+        <p>{{ comment.text }}</p>
+        {% if comment.author == user %}
+        <form method="post" action="{% url 'comment_delete' comment.pk %}">
+            {% csrf_token %}
+            <button type="submit">Delete comment</button>
+        </form>
+        {% endif %}
+    </article>
+    {% empty %}
+    <p>No comments yet.</p>
+    {% endfor %}
+    <form method="post" action="{% url 'comment_create' post.pk %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add comment</button>
+    </form>
 {% endblock %}
