@@ -4,6 +4,7 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
+from django.core.paginator import Paginator
 from django.db import IntegrityError, transaction
 from django.db.models import Q
 from django.http import Http404
@@ -13,19 +14,16 @@ from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_POST, require_safe
 
 from .forms import PostForm, ProfileForm
-from .models import Friendship, Post, Profile
+from .models import Friendship, Post, Profile, friend_ids
 
 
-# Create your views here.
+@login_required
+@require_safe
 def index(request):
-    return render(request, 'main/index.html')
-# return HttpResponse("Hello, world. You're at the polls index.")
-
-
-def new(request):
-    return render(request, 'main/new.html')
-
-# return HttpResponse("hi. You're at the polls index.")
+    authors = friend_ids(request.user) | {request.user.pk}
+    posts = Post.objects.filter(author__in=authors).select_related('author__profile')
+    page_obj = Paginator(posts, 20).get_page(request.GET.get('page'))
+    return render(request, 'main/feed.html', {'page_obj': page_obj, 'form': PostForm()})
 
 
 @sensitive_post_parameters()

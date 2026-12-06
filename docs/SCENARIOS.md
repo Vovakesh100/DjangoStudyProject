@@ -52,3 +52,13 @@ Scenarios are added when the matching task is done.
   4. Log out, log in as the first user, press "People" and press "Accept request".
   5. Open the profile of the third user and press "Remove friend".
 - Expected result: step 2 shows "Friend request sent." next to both users, and you are not in the list. Step 3 shows "Add friend" again for the second user. Step 4 lists the request under "Friend requests", and accepting it shows "You are friends.". Step 5 stays on the profile and shows "Add friend".
+
+## SC-05: Read the feed
+- Page or feature: `/` (TASK-09)
+- Steps:
+  1. Register three made-up users and publish one post as each.
+  2. Make the first and the third user friends, and send a request from the second user to the third without accepting it.
+  3. Log in as the third user and press "main page" in the navigation.
+  4. Publish 20 more posts, open `/` and press "Next page", then "Previous page".
+  5. Log out and open `/`.
+- Expected result: step 3 shows the posts of the third and the first user, newest first, and not the second user's. Step 4 shows 20 posts per page and the links move between the two pages. Step 5 opens the login page. A user with no posts and no friends sees "Find people", which opens the People page.

@@ -1,6 +1,5 @@
 <ul class="nav">
     <li><a href="{% url 'index' %}">main page</a></li>
-    <li><a href="{% url 'new' %}">second page</a></li>
     {% if user.is_authenticated %}
     <li><a href="{% url 'profile' user.username %}">My profile</a></li>
     <li><a href="{% url 'people' %}">People</a></li>

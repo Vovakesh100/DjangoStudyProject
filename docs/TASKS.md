@@ -116,15 +116,15 @@ Checks required for every PR (from `CLAUDE.md`): `python manage.py check --deplo
   - [x] Migration included; tests cover each action and the rejection cases.
 
 ## TASK-09: Feed
-- Status: todo
+- Status: done
 - Role: Developer
 - Branch: task/task-09-feed
 - Goal: A feed page of posts for the signed-in user.
 - Acceptance criteria:
-  - [ ] `/` is the feed; the placeholder page `/new` is removed.
-  - [ ] Feed requires login.
-  - [ ] Posts are ordered newest first; scope (own plus friends' or all) follows the answer to OQ-02.
-  - [ ] Tests cover ordering, scope, and redirect for anonymous users.
+  - [x] `/` is the feed; the placeholder page `/new` is removed.
+  - [x] Feed requires login.
+  - [x] Posts are ordered newest first; scope (own plus friends' or all) follows the answer to OQ-02.
+  - [x] Tests cover ordering, scope, and redirect for anonymous users.
 
 ## TASK-10: Comments
 - Status: todo
