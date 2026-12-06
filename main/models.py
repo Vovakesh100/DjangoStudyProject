@@ -1,5 +1,7 @@
 from django.contrib.auth.models import User
 from django.db import models
+from django.db.models import F, Q
+from django.db.models.functions import Greatest, Least
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 
@@ -36,3 +38,31 @@ class Post(models.Model):
 
     def __str__(self):
         return f'{self.author.username}: {self.text[:30]}'
+
+
+class Friendship(models.Model):
+    from_user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='friendships_sent')
+    to_user = models.ForeignKey(User, on_delete=models.CASCADE,
+                                related_name='friendships_received')
+    accepted = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = (
+            models.UniqueConstraint(Least('from_user', 'to_user'), Greatest('from_user', 'to_user'),
+                                    name='unique_friendship_pair'),
+            models.CheckConstraint(condition=~Q(from_user=F('to_user')),
+                                   name='no_self_friendship'),
+        )
+
+    def __str__(self):
+        return f'{self.from_user.username} -> {self.to_user.username}'
+
+    @classmethod
+    def between(cls, a, b):
+        return cls.objects.filter(Q(from_user=a, to_user=b) | Q(from_user=b, to_user=a))
+
+
+def friend_ids(user):
+    pairs = Friendship.objects.filter(Q(from_user=user) | Q(to_user=user), accepted=True)
+    return {pk for pair in pairs.values_list('from_user', 'to_user') for pk in pair} - {user.pk}
