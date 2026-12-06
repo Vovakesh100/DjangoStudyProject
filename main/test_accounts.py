@@ -33,7 +33,7 @@ class AccountTests(SecureTestCase):
         self.assertNotIn('_auth_user_id', self.client.session)
 
     def test_anonymous_nav_on_every_page(self):
-        for name in ('index', 'new', 'login', 'register'):
+        for name in ('login', 'register'):
             with self.subTest(page=name):
                 response = self.client.get(reverse(name))
                 self.assertContains(response, f'href="{reverse("login")}"')

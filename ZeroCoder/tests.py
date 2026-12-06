@@ -36,8 +36,8 @@ import django
 django.setup()
 from django.test import Client
 client = Client(SERVER_NAME='localhost')
-plain = client.get('/')
-secure = client.get('/', secure=True)
+plain = client.get('/accounts/login/')
+secure = client.get('/accounts/login/', secure=True)
 print(json.dumps({
     'plain_status': plain.status_code,
     'plain_location': plain.headers.get('Location', ''),
