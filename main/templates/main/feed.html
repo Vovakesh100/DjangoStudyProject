@@ -4,11 +4,7 @@
 
 {% block content %}
     <h1>Feed</h1>
-    <form method="post" action="{% url 'post_create' %}">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Publish</button>
-    </form>
+    {% include 'main/_post_form.html' %}
     {% for post in page_obj %}
     {% include 'main/_post.html' %}
     {% empty %}

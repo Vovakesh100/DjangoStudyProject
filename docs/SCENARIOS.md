@@ -60,7 +60,7 @@ Scenarios that register users need registration open: `DJANGO_DEBUG=1` or `DJANG
 - Steps:
   1. Register three made-up users and publish one post as each.
   2. Make the first and the third user friends, and send a request from the second user to the third without accepting it.
-  3. Log in as the third user and press "main page" in the navigation.
+  3. Log in as the third user and press "Feed" in the navigation.
   4. Publish 20 more posts, open `/` and press "Next page", then "Previous page".
   5. Log out and open `/`.
 - Expected result: step 3 shows the posts of the third and the first user, newest first, and not the second user's. Step 4 shows 20 posts per page and the links move between the two pages. Step 5 opens the login page. A user with no posts and no friends sees "Find people", which opens the People page.

@@ -15,11 +15,7 @@
     {% endif %}
     <h2>Posts</h2>
     {% if profile.user == user %}
-    <form method="post" action="{% url 'post_create' %}">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Publish</button>
-    </form>
+    {% include 'main/_post_form.html' %}
     {% endif %}
     {% for post in posts %}
     {% include 'main/_post.html' %}
