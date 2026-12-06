@@ -20,7 +20,7 @@
     {% csrf_token %}
     <button type="submit" aria-label="Remove friend: {{ person.username }}">Remove friend</button>
 </form>
-{% else %}
+{% elif person.is_active %}
 <form method="post" action="{% url 'friend_request' person.username %}">
     {% csrf_token %}
     <button type="submit" aria-label="Add friend: {{ person.username }}">Add friend</button>

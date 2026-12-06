@@ -113,6 +113,26 @@ class FriendTests(SecureTestCase):
         self.assertContains(response, reverse('friend_accept', args=['bob']))
         self.assertContains(response, reverse('friend_decline', args=['bob']))
 
+    def test_people_lists_request_from_staff(self):
+        staffer = User.objects.create_user('staffer', password=PASSWORD, is_staff=True)
+        Friendship.objects.create(from_user=staffer, to_user=self.alice)
+        response = self.client.get(reverse('people'))
+        self.assertEqual(list(response.context['incoming']), [staffer])
+        self.assertContains(response, reverse('friend_accept', args=['staffer']))
+        self.assertNotIn(staffer, response.context['people'])
+
+    def test_people_hides_request_from_inactive_user(self):
+        gone = User.objects.create_user('gone', password=PASSWORD, is_active=False)
+        Friendship.objects.create(from_user=gone, to_user=self.alice)
+        response = self.client.get(reverse('people'))
+        self.assertEqual(list(response.context['incoming']), [])
+
+    def test_inactive_user_cannot_be_requested(self):
+        User.objects.filter(pk=self.bob.pk).update(is_active=False)
+        self.assertEqual(self.act('friend_request', 'bob').status_code, 404)
+        self.assertFalse(Friendship.objects.exists())
+        self.assert_profile_offers()
+
     def assert_profile_offers(self, *offered):
         response = self.client.get(reverse('profile', args=['bob']))
         for name in ACTIONS:

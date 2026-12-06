@@ -109,7 +109,12 @@ def people(request):
     relations = _relations(request.user)
     for person in users:
         person.relation = relations.get(person.pk)
-    incoming = [person for person in users if person.relation == 'received']
+    # Not taken from the directory: staff are hidden there, but their requests need an answer.
+    incoming = list(User.objects.filter(is_active=True, friendships_sent__to_user=request.user,
+                                        friendships_sent__accepted=False)
+                    .select_related('profile').order_by('username'))
+    for person in incoming:
+        person.relation = 'received'
     return render(request, 'main/people.html', {'people': users, 'incoming': incoming})
 
 
@@ -123,7 +128,7 @@ def _back(request, username):
 @login_required
 @require_POST
 def friend_request(request, username):
-    other = get_object_or_404(User, username=username)
+    other = get_object_or_404(User, username=username, is_active=True)
     # The database constraints refuse self and duplicate requests, also concurrent ones.
     with suppress(IntegrityError), transaction.atomic():
         Friendship.objects.create(from_user=request.user, to_user=other)
