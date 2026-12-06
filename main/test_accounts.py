@@ -1,9 +1,11 @@
 from django.contrib.auth.models import User
+from django.test import override_settings
 from django.urls import reverse
 
 from .testing import PASSWORD, SecureTestCase
 
 
+@override_settings(REGISTRATION_OPEN=True)
 class AccountTests(SecureTestCase):
     def register(self, **changes):
         data = {'username': 'alice', 'password1': PASSWORD, 'password2': PASSWORD} | changes
@@ -46,4 +48,17 @@ class AccountTests(SecureTestCase):
         self.assertContains(response, f'<form method="post" action="{reverse("logout")}">')
         self.assertContains(response, 'csrfmiddlewaretoken')
         self.assertNotContains(response, f'href="{reverse("login")}"')
+        self.assertNotContains(response, f'href="{reverse("register")}"')
+
+
+@override_settings(REGISTRATION_OPEN=False)
+class ClosedRegistrationTests(SecureTestCase):
+    def test_register_is_not_found_and_creates_no_user(self):
+        data = {'username': 'alice', 'password1': PASSWORD, 'password2': PASSWORD}
+        self.assertEqual(self.client.get(reverse('register')).status_code, 404)
+        self.assertEqual(self.client.post(reverse('register'), data).status_code, 404)
+        self.assertFalse(User.objects.exists())
+
+    def test_login_page_has_no_register_link(self):
+        response = self.client.get(reverse('login'))
         self.assertNotContains(response, f'href="{reverse("register")}"')

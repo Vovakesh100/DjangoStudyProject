@@ -1,5 +1,6 @@
 from contextlib import suppress
 
+from django.conf import settings
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
@@ -28,6 +29,8 @@ def index(request):
 
 @sensitive_post_parameters()
 def register(request):
+    if not settings.REGISTRATION_OPEN:
+        raise Http404
     form = UserCreationForm(request.POST or None)
     if request.method == 'POST' and form.is_valid():
         login(request, form.save())

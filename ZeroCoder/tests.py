@@ -23,7 +23,7 @@ names = [
     'DEBUG', 'ALLOWED_HOSTS', 'SECURE_SSL_REDIRECT', 'SESSION_COOKIE_SECURE',
     'CSRF_COOKIE_SECURE', 'SECURE_HSTS_SECONDS',
     'SECURE_HSTS_INCLUDE_SUBDOMAINS', 'SECURE_CONTENT_TYPE_NOSNIFF',
-    'SECURE_REFERRER_POLICY', 'X_FRAME_OPTIONS',
+    'SECURE_REFERRER_POLICY', 'X_FRAME_OPTIONS', 'REGISTRATION_OPEN',
 ]
 data = {n: getattr(settings, n) for n in names}
 data['validators'] = len(settings.AUTH_PASSWORD_VALIDATORS)
@@ -137,6 +137,30 @@ class DebugFlagTests(SimpleTestCase):
             DJANGO_DEBUG='1',
         )
         self.assertIs(data['DEBUG'], True)
+
+
+class RegistrationFlagTests(SimpleTestCase):
+    def registration_open(self, **env_vars):
+        data = load_settings(
+            DJANGO_SECRET_KEY=TEST_KEY,
+            DJANGO_ALLOWED_HOSTS='localhost',
+            **env_vars,
+        )
+        return data['REGISTRATION_OPEN']
+
+    def test_closed_by_default_in_production(self):
+        self.assertIs(self.registration_open(), False)
+
+    def test_open_for_exactly_one(self):
+        self.assertIs(self.registration_open(DJANGO_REGISTRATION_OPEN='1'), True)
+
+    def test_closed_for_other_values(self):
+        for value in ('true', 'True', 'yes', '0', '11', ' 1', ''):
+            with self.subTest(value=value):
+                self.assertIs(self.registration_open(DJANGO_REGISTRATION_OPEN=value), False)
+
+    def test_open_with_debug_on(self):
+        self.assertIs(self.registration_open(DJANGO_DEBUG='1'), True)
 
 
 class ProductionSettingsTests(SimpleTestCase):

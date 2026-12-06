@@ -1,6 +1,6 @@
 # DjangoStudyProject
 
-A learning project in Django 6.0 that shows practical Django skills. The target is a small social network (accounts, profiles, posts, feed, comments, likes, friends). Currently there is one app, `main`, with user accounts: registration (`/accounts/register/`), login (`/accounts/login/`) and logout, and user profiles: view (`/users/<username>/`, signed-in users only) and edit your own (`/profile/edit/`), and posts: write them on your own profile, open one (`/posts/<id>/`), and edit or delete your own, and friends: the People page (`/people/`) and profiles let you send, cancel, accept, decline and remove friend requests, and a feed (`/`, signed-in users only) of your own and your friends' posts, newest first, 20 per page, with a new-post form, and comments: any signed-in user can comment on a post from its page and delete their own comments; each post shows its comment count, and likes: any signed-in user can like a post once and unlike it; each post shows its like count. All data is synthetic.
+A learning project in Django 6.0 that shows practical Django skills. The target is a small social network (accounts, profiles, posts, feed, comments, likes, friends). Currently there is one app, `main`, with user accounts: registration (`/accounts/register/`, can be closed), login (`/accounts/login/`) and logout, and user profiles: view (`/users/<username>/`, signed-in users only) and edit your own (`/profile/edit/`), and posts: write them on your own profile, open one (`/posts/<id>/`), and edit or delete your own, and friends: the People page (`/people/`) and profiles let you send, cancel, accept, decline and remove friend requests, and a feed (`/`, signed-in users only) of your own and your friends' posts, newest first, 20 per page, with a new-post form, and comments: any signed-in user can comment on a post from its page and delete their own comments; each post shows its comment count, and likes: any signed-in user can like a post once and unlike it; each post shows its like count. All data is synthetic.
 
 Rules for contributors and AI agents are in `CLAUDE.md`; the task list is in `docs/TASKS.md`.
 
@@ -14,6 +14,7 @@ The project does not start without `DJANGO_SECRET_KEY`. Names only are listed in
 | `DJANGO_DEBUG` | Debug mode is on only when this is exactly `1`. Anything else, or unset, means off. |
 | `DJANGO_ALLOWED_HOSTS` | Comma-separated host names. Required when debug is off; the project refuses to start with an empty list. |
 | `DJANGO_DEMO_PASSWORD` | Used only by `seed_demo`: the password of the `demo` account. It must pass the password validators. |
+| `DJANGO_REGISTRATION_OPEN` | With debug off, registration is closed (the page returns 404) unless this is exactly `1`. With debug on, it is always open. |
 
 With debug off, the project redirects HTTP to HTTPS, sets secure cookies, HSTS (3600 seconds, with subdomains), `nosniff`, `Referrer-Policy: same-origin` and `X-Frame-Options: DENY`.
 
