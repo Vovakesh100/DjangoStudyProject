@@ -24,3 +24,15 @@ def create_profile(sender, instance, created, raw, **kwargs):
     # raw means a fixture is loading, which brings its own profiles.
     if created and not raw:
         Profile.objects.create(user=instance)
+
+
+class Post(models.Model):
+    author = models.ForeignKey(User, on_delete=models.CASCADE, related_name='posts')
+    text = models.TextField(max_length=2000)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ('-created_at', '-id')
+
+    def __str__(self):
+        return f'{self.author.username}: {self.text[:30]}'

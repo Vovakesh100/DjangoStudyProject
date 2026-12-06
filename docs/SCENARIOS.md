@@ -32,3 +32,13 @@ Scenarios are added when the matching task is done.
   4. Open `/users/<first username>/`.
   5. Log out and open the same address.
 - Expected result: step 3 opens your profile with the new text and an avatar with the two initials. Step 4 shows the other profile without an "Edit profile" link. Step 5 opens the login page.
+
+## SC-03: Write, edit and delete a post
+- Page or feature: `/users/<username>/`, `/posts/<id>/` (TASK-07)
+- Steps:
+  1. Register two made-up users, then stay signed in as the second one.
+  2. Press "My profile", type two lines of made-up text and press "Publish".
+  3. Press "Edit post", change the text and save.
+  4. Log out, log in as the first user and open the address of that post.
+  5. Log in again as the second user and press "Delete post".
+- Expected result: step 2 shows the post on your profile with both lines. Step 3 opens the post with the new text. Step 4 shows the post without "Edit post" or "Delete post". Step 5 removes the post from your profile.

@@ -3,10 +3,10 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.debug import sensitive_post_parameters
-from django.views.decorators.http import require_safe
+from django.views.decorators.http import require_POST, require_safe
 
-from .forms import ProfileForm
-from .models import Profile
+from .forms import PostForm, ProfileForm
+from .models import Post, Profile
 
 
 # Create your views here.
@@ -34,7 +34,9 @@ def register(request):
 @require_safe
 def profile(request, username):
     shown = get_object_or_404(Profile.objects.select_related('user'), user__username=username)
-    return render(request, 'main/profile.html', {'profile': shown})
+    posts = shown.user.posts.select_related('author__profile')
+    return render(request, 'main/profile.html',
+                  {'profile': shown, 'posts': posts, 'form': PostForm()})
 
 
 @login_required
@@ -44,3 +46,36 @@ def profile_edit(request):
         form.save()
         return redirect('profile', request.user.username)
     return render(request, 'main/profile_edit.html', {'form': form})
+
+
+@login_required
+def post_create(request):
+    form = PostForm(request.POST or None, instance=Post(author=request.user))
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        return redirect('profile', request.user.username)
+    return render(request, 'main/post_form.html', {'form': form, 'heading': 'New post'})
+
+
+@login_required
+@require_safe
+def post_detail(request, pk):
+    post = get_object_or_404(Post.objects.select_related('author__profile'), pk=pk)
+    return render(request, 'main/post_detail.html', {'post': post})
+
+
+@login_required
+def post_edit(request, pk):
+    post = get_object_or_404(Post, pk=pk, author=request.user)
+    form = PostForm(request.POST or None, instance=post)
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        return redirect('post_detail', post.pk)
+    return render(request, 'main/post_form.html', {'form': form, 'heading': 'Edit post'})
+
+
+@login_required
+@require_POST
+def post_delete(request, pk):
+    get_object_or_404(Post, pk=pk, author=request.user).delete()
+    return redirect('profile', request.user.username)

@@ -11,4 +11,17 @@
     {% if profile.user == user %}
     <p><a href="{% url 'profile_edit' %}">Edit profile</a></p>
     {% endif %}
+    <h2>Posts</h2>
+    {% if profile.user == user %}
+    <form method="post" action="{% url 'post_create' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Publish</button>
+    </form>
+    {% endif %}
+    {% for post in posts %}
+    {% include 'main/_post.html' %}
+    {% empty %}
+    <p>No posts yet.</p>
+    {% endfor %}
 {% endblock %}
