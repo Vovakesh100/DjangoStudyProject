@@ -5,6 +5,7 @@
         <a href="{% url 'post_detail' post.pk %}"><time datetime="{{ post.created_at|date:'c' }}">{{ post.created_at|date:'j M Y, H:i' }} UTC</time></a>
     </p>
     <p>{{ post.text|linebreaksbr }}</p>
+    <p><a href="{% url 'post_detail' post.pk %}">{{ post.comment_count }} comment{{ post.comment_count|pluralize }}</a></p>
     {% if post.author == user %}
     <p><a href="{% url 'post_edit' post.pk %}">Edit post</a></p>
     <form method="post" action="{% url 'post_delete' post.pk %}">

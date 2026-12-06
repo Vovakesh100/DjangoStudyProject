@@ -62,3 +62,12 @@ Scenarios are added when the matching task is done.
   4. Publish 20 more posts, open `/` and press "Next page", then "Previous page".
   5. Log out and open `/`.
 - Expected result: step 3 shows the posts of the third and the first user, newest first, and not the second user's. Step 4 shows 20 posts per page and the links move between the two pages. Step 5 opens the login page. A user with no posts and no friends sees "Find people", which opens the People page.
+
+## SC-06: Comment on a post and delete the comment
+- Page or feature: `/posts/<id>/` (TASK-10)
+- Steps:
+  1. Register two made-up users and publish one post as the first.
+  2. Log in as the second user, open the post, type a made-up comment and press "Add comment".
+  3. Log in as the first user and open the same post.
+  4. Log in as the second user again, open the post and press "Delete comment".
+- Expected result: step 2 shows the comment under the post and "1 comment". Step 3 shows the comment without "Delete comment". Step 4 removes it and shows "0 comments".

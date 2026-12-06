@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Post, Profile
+from .models import Comment, Post, Profile
 
 
 class ProfileForm(forms.ModelForm):
@@ -12,4 +12,10 @@ class ProfileForm(forms.ModelForm):
 class PostForm(forms.ModelForm):
     class Meta:
         model = Post
+        fields = ('text',)
+
+
+class CommentForm(forms.ModelForm):
+    class Meta:
+        model = Comment
         fields = ('text',)

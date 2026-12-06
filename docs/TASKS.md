@@ -127,15 +127,15 @@ Checks required for every PR (from `CLAUDE.md`): `python manage.py check --deplo
   - [x] Tests cover ordering, scope, and redirect for anonymous users.
 
 ## TASK-10: Comments
-- Status: todo
+- Status: done
 - Role: Developer
 - Branch: task/task-10-comments
 - Goal: Comments on posts.
 - Acceptance criteria:
-  - [ ] A signed-in user can add a comment to a post via a form (`POST`, CSRF).
-  - [ ] Only the comment author can delete their comment.
-  - [ ] User text is escaped in templates.
-  - [ ] Migration included; tests cover add, delete own, and rejection for others.
+  - [x] A signed-in user can add a comment to a post via a form (`POST`, CSRF).
+  - [x] Only the comment author can delete their comment.
+  - [x] User text is escaped in templates.
+  - [x] Migration included; tests cover add, delete own, and rejection for others.
 
 ## TASK-11: Likes
 - Status: todo
