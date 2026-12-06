@@ -71,3 +71,11 @@ Scenarios are added when the matching task is done.
   3. Log in as the first user and open the same post.
   4. Log in as the second user again, open the post and press "Delete comment".
 - Expected result: step 2 shows the comment under the post and "1 comment". Step 3 shows the comment without "Delete comment". Step 4 removes it and shows "0 comments".
+
+## SC-07: Like and unlike a post
+- Page or feature: `/`, `/users/<username>/`, `/posts/<id>/` (TASK-11)
+- Steps:
+  1. Register two made-up users and publish one post as the first.
+  2. Log in as the second user, open the profile of the first and press "Like" under the post.
+  3. Open the post and press "Unlike".
+- Expected result: step 2 stays on the profile, shows "1 like" and the button now says "Unlike". Step 3 stays on the post page, shows "0 likes" and the button says "Like" again.

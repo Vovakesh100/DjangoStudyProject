@@ -13,15 +13,15 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_POST, require_safe
 
-from .forms import CommentForm, PostForm, ProfileForm
-from .models import Comment, Friendship, Post, Profile, friend_ids
+from .forms import CommentForm, NextForm, PostForm, ProfileForm
+from .models import Comment, Friendship, Like, Post, Profile, friend_ids
 
 
 @login_required
 @require_safe
 def index(request):
     authors = friend_ids(request.user) | {request.user.pk}
-    posts = Post.objects.filter(author__in=authors).for_display()
+    posts = Post.objects.filter(author__in=authors).for_display(request.user)
     page_obj = Paginator(posts, 20).get_page(request.GET.get('page'))
     return render(request, 'main/feed.html', {'page_obj': page_obj, 'form': PostForm()})
 
@@ -39,7 +39,7 @@ def register(request):
 @require_safe
 def profile(request, username):
     shown = get_object_or_404(Profile.objects.select_related('user'), user__username=username)
-    posts = shown.user.posts.for_display()
+    posts = shown.user.posts.for_display(request.user)
     return render(request, 'main/profile.html',
                   {'profile': shown, 'posts': posts, 'form': PostForm(),
                    'relation': _relations(request.user).get(shown.user_id)})
@@ -70,7 +70,7 @@ def post_detail(request, pk):
 
 
 def _render_post(request, pk, form):
-    post = get_object_or_404(Post.objects.for_display(), pk=pk)
+    post = get_object_or_404(Post.objects.for_display(request.user), pk=pk)
     return render(request, 'main/post_detail.html',
                   {'post': post, 'comments': post.comments.select_related('author__profile'),
                    'form': form})
@@ -93,6 +93,28 @@ def comment_delete(request, pk):
     comment = get_object_or_404(Comment, pk=pk, author=request.user)
     comment.delete()
     return redirect('post_detail', comment.post_id)
+
+
+def _after_like(request, pk):
+    form = NextForm(request.POST)
+    url = form.cleaned_data['next'] if form.is_valid() else ''
+    if url_has_allowed_host_and_scheme(url, {request.get_host()}, request.is_secure()):
+        return redirect(url)
+    return redirect('post_detail', pk)
+
+
+@login_required
+@require_POST
+def post_like(request, pk):
+    Like.objects.get_or_create(post=get_object_or_404(Post, pk=pk), user=request.user)
+    return _after_like(request, pk)
+
+
+@login_required
+@require_POST
+def post_unlike(request, pk):
+    Like.objects.filter(post=get_object_or_404(Post, pk=pk), user=request.user).delete()
+    return _after_like(request, pk)
 
 
 @login_required

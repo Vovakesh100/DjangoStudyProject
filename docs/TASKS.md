@@ -138,15 +138,15 @@ Checks required for every PR (from `CLAUDE.md`): `python manage.py check --deplo
   - [x] Migration included; tests cover add, delete own, and rejection for others.
 
 ## TASK-11: Likes
-- Status: todo
+- Status: done
 - Role: Developer
 - Branch: task/task-11-likes
 - Goal: Likes on posts.
 - Acceptance criteria:
-  - [ ] A signed-in user can like and unlike a post; each is a `POST`.
-  - [ ] A user can like a given post at most once (enforced by the database).
-  - [ ] The like count is shown on the post.
-  - [ ] Migration included; tests cover like, unlike, duplicate like.
+  - [x] A signed-in user can like and unlike a post; each is a `POST`.
+  - [x] A user can like a given post at most once (enforced by the database).
+  - [x] The like count is shown on the post.
+  - [x] Migration included; tests cover like, unlike, duplicate like.
 
 ## TASK-12: Synthetic seed data
 - Status: todo
