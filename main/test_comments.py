@@ -30,6 +30,10 @@ class CommentTests(SecureTestCase):
         self.assertContains(response, 'This field is required.')
         self.assertFalse(Comment.objects.exists())
 
+    def test_crlf_comment_at_the_limit_is_accepted(self):
+        self.client.post(self.create_url, {'text': 'x' * 498 + '\r\ny'})
+        self.assertTrue(Comment.objects.filter(text='x' * 498 + '\ny').exists())
+
     def test_delete_own(self):
         own = self.comment(self.alice)
         response = self.client.post(reverse('comment_delete', args=[own.pk]))

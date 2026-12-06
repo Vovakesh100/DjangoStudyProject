@@ -50,7 +50,8 @@ def profile(request, username):
 
 @login_required
 def profile_edit(request):
-    form = ProfileForm(request.POST or None, instance=request.user.profile)
+    own, _ = Profile.objects.get_or_create(user=request.user)
+    form = ProfileForm(request.POST or None, instance=own)
     if request.method == 'POST' and form.is_valid():
         form.save()
         return redirect('profile', request.user.username)
@@ -62,7 +63,10 @@ def post_create(request):
     form = PostForm(request.POST or None, instance=Post(author=request.user))
     if request.method == 'POST' and form.is_valid():
         form.save()
-        return redirect('profile', request.user.username)
+        # Resent from this view's own error page: going "back" would show an empty form.
+        if request.META.get('HTTP_REFERER', '').endswith(request.path):
+            return redirect('profile', request.user.username)
+        return _back(request, request.user.username)
     return render(request, 'main/post_form.html', {'form': form, 'heading': 'New post'})
 
 
