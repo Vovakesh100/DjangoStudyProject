@@ -68,16 +68,16 @@ Checks required for every PR (from `CLAUDE.md`): `python manage.py check --deplo
   - [x] Any non-code asset is recorded in `docs/ASSETS.md`.
 
 ## TASK-05: User accounts
-- Status: todo
+- Status: done
 - Role: Developer
 - Branch: task/task-05-accounts
 - Goal: Registration, login and logout using `django.contrib.auth` only.
 - Acceptance criteria:
-  - [ ] Registration uses a Django form with server-side validation and the existing password validators.
-  - [ ] Login and logout use `django.contrib.auth`; logout is a `POST`.
-  - [ ] Navigation shows login/registration for anonymous users and logout for signed-in users.
-  - [ ] No custom password handling and no default superuser.
-  - [ ] Tests cover registration, login, logout and invalid input.
+  - [x] Registration uses a Django form with server-side validation and the existing password validators.
+  - [x] Login and logout use `django.contrib.auth`; logout is a `POST`.
+  - [x] Navigation shows login/registration for anonymous users and logout for signed-in users.
+  - [x] No custom password handling and no default superuser.
+  - [x] Tests cover registration, login, logout and invalid input.
 
 ## TASK-06: Profile
 - Status: todo
