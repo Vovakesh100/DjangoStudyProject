@@ -5,6 +5,7 @@ from unittest import mock
 from django.contrib.auth.models import User
 from django.core.management import CommandError, call_command
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.crypto import get_random_string
 
 from .models import Comment, Friendship, Like, Post, friend_ids
@@ -44,6 +45,20 @@ class SeedDemoTests(SecureTestCase):
         first = counts()
         seed(self.password)
         self.assertEqual(counts(), first)
+
+    def test_dates_are_spread_into_the_past_and_kept_on_rerun(self):
+        seed(self.password)
+        posts = list(Post.objects.order_by('pk').values_list('created_at', flat=True))
+        self.assertEqual(len({date.date() for date in posts}), len(posts))
+        self.assertEqual(posts, sorted(posts))
+        for comment in Comment.objects.select_related('post'):
+            self.assertGreater(comment.created_at, comment.post.created_at)
+            self.assertLess(comment.created_at, timezone.now())
+        comments = list(Comment.objects.values_list('created_at', flat=True))
+        seed(self.password)
+        self.assertEqual(list(Post.objects.order_by('pk').values_list('created_at', flat=True)),
+                         posts)
+        self.assertEqual(list(Comment.objects.values_list('created_at', flat=True)), comments)
 
     def test_second_run_keeps_an_accepted_request(self):
         seed(self.password)
