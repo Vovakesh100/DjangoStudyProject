@@ -2,3 +2,7 @@
 # ROOT_URLCONF, wsgi.py, asgi.py and manage.py, so N999 is not enforced.
 [lint]
 ignore = ["N999"]
+
+# Migrations use Django's generated list attributes.
+[lint.per-file-ignores]
+"*/migrations/*" = ["RUF012"]

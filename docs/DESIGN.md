@@ -50,6 +50,7 @@ Scale in pixels: 4, 8, 16, 24, 32 (`--space-1` to `--space-5`). Border radius 8p
 - **Navigation** (`.nav`): horizontal list of links that wraps; a border separates it from the page body.
 - **Links**: always underlined, so links are not told apart by colour alone. Hover darkens the colour.
 - **Focus**: links show a 3px outline with a 2px offset on `:focus-visible`; the header uses the yellow ring.
+- **Avatar** (`.avatar`): 64px circle with up to two initials, white on the header colour (14.63:1). Hidden from screen readers, since the name is next to it.
 
 ## Breakpoints
 

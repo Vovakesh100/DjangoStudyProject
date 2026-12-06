@@ -22,3 +22,13 @@ Scenarios are added when the matching task is done.
   3. Press "Log out" in the navigation.
   4. On the login page, enter the username with a wrong password, then with the right one.
 - Expected result: step 1 shows password errors and creates no account. Step 2 signs you in and opens `/`, and the navigation shows "Log out" instead of "Login" and "Register". Step 3 opens the login page. In step 4 the wrong password shows an error and the right one opens `/`.
+
+## SC-02: View and edit your profile
+- Page or feature: `/users/<username>/`, `/profile/edit/` (TASK-06)
+- Steps:
+  1. Register two made-up users, then stay signed in as the second one.
+  2. Press "My profile" in the navigation, then "Edit profile".
+  3. Enter a made-up display name of two words, a bio and a city, and save.
+  4. Open `/users/<first username>/`.
+  5. Log out and open the same address.
+- Expected result: step 3 opens your profile with the new text and an avatar with the two initials. Step 4 shows the other profile without an "Edit profile" link. Step 5 opens the login page.

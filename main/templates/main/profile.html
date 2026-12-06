@@ -1,0 +1,14 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}{{ profile.user.username }}{% endblock %}
+
+{% block content %}
+    <span class="avatar" aria-hidden="true">{{ profile.initials }}</span>
+    <h1>{{ profile.display_name|default:profile.user.username }}</h1>
+    <p>@{{ profile.user.username }}</p>
+    {% if profile.bio %}<p>{{ profile.bio }}</p>{% endif %}
+    {% if profile.city %}<p>City: {{ profile.city }}</p>{% endif %}
+    {% if profile.user == user %}
+    <p><a href="{% url 'profile_edit' %}">Edit profile</a></p>
+    {% endif %}
+{% endblock %}
