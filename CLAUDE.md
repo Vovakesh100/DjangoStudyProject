@@ -10,10 +10,10 @@ Portfolio demo: synthetic data only. No real people, no real personal data, no r
 
 ## Current state
 
-- Django 6.0.2 (`requirements.txt`), Python 3.12.
+- Django 6.0.2 (`requirements.txt`), Python 3.12 or newer.
 - One app, `main`, with two template pages (`/` and `/new`) on a shared layout and a navigation include.
-- No models yet. `main/tests.py` is empty.
-- Known issues to fix first: `DEBUG` and the secret key have insecure defaults (see Security), the layout has two `<title>` elements, and `views.py` has an unused import.
+- Security settings are read from the environment, each page has one `<title>`, tests exist and the design from `docs/DESIGN.md` is applied.
+- No models yet. The approved design and plan are in `docs/superpowers/`.
 
 The order of features is defined by the Tech Lead in `docs/TASKS.md`. Do not start a feature that is not in that file.
 

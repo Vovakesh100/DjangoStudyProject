@@ -110,6 +110,7 @@ Checks required for every PR (from `CLAUDE.md`): `python manage.py check --deplo
 - Goal: Friend requests between users.
 - Acceptance criteria:
   - [ ] A user can send, accept, decline and remove a friend relation; each action is a `POST`.
+  - [ ] A People page lists users with the friend action for each.
   - [ ] A user cannot send a request to themselves or create a duplicate.
   - [ ] Only the recipient can accept or decline a request.
   - [ ] Migration included; tests cover each action and the rejection cases.
@@ -120,6 +121,7 @@ Checks required for every PR (from `CLAUDE.md`): `python manage.py check --deplo
 - Branch: task/task-09-feed
 - Goal: A feed page of posts for the signed-in user.
 - Acceptance criteria:
+  - [ ] `/` is the feed; the placeholder page `/new` is removed.
   - [ ] Feed requires login.
   - [ ] Posts are ordered newest first; scope (own plus friends' or all) follows the answer to OQ-02.
   - [ ] Tests cover ordering, scope, and redirect for anonymous users.
@@ -157,3 +159,23 @@ Checks required for every PR (from `CLAUDE.md`): `python manage.py check --deplo
   - [ ] No superuser is created; no data files are committed.
   - [ ] `README.md` documents the command.
   - [ ] A test runs the command.
+
+## TASK-13: Demo mode and deployment
+- Status: todo
+- Role: Developer
+- Branch: task/task-13-demo
+- Goal: Registration can be closed for a public demo, and the demo is deployed.
+- Acceptance criteria:
+  - [ ] Registration is closed in production unless `DJANGO_REGISTRATION_OPEN` is `1`.
+  - [ ] The owner has chosen the hosting service and approved its dependencies.
+  - [ ] The demo is reachable and its data can be reset.
+
+## TASK-14: Visual polish and README screenshots
+- Status: todo
+- Role: Designer
+- Branch: task/task-14-polish
+- Goal: Style the new pages and show them in the README.
+- Acceptance criteria:
+  - [ ] Forms, buttons, posts, avatars and the People list follow `docs/DESIGN.md`.
+  - [ ] The scenarios pass at desktop and 375px width.
+  - [ ] `README.md` has screenshots and a feature list.

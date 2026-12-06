@@ -41,6 +41,6 @@ ruff check .
 DJANGO_DEBUG=0 DJANGO_ALLOWED_HOSTS=localhost python manage.py check --deploy
 ```
 
-`ruff` is a development-only tool: `pip install ruff`.
+Development-only tools (`ruff`, `pip-audit`): `pip install -r requirements-dev.txt`.
 
 `check --deploy` reports one warning, `security.W021` (`SECURE_HSTS_PRELOAD`). The preload list needs a long HSTS period that `CLAUDE.md` does not allow without the owner's agreement, so the warning is expected for now.
