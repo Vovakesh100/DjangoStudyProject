@@ -149,16 +149,16 @@ Checks required for every PR (from `CLAUDE.md`): `python manage.py check --deplo
   - [x] Migration included; tests cover like, unlike, duplicate like.
 
 ## TASK-12: Synthetic seed data
-- Status: todo
+- Status: done
 - Role: Developer
 - Branch: task/task-12-seed-data
 - Goal: A management command that creates synthetic users, profiles, posts, comments, likes and friends for demos.
 - Acceptance criteria:
-  - [ ] All generated data is synthetic; no real people or personal data.
-  - [ ] The command can be run twice without errors or duplicates.
-  - [ ] No superuser is created; no data files are committed.
-  - [ ] `README.md` documents the command.
-  - [ ] A test runs the command.
+  - [x] All generated data is synthetic; no real people or personal data.
+  - [x] The command can be run twice without errors or duplicates.
+  - [x] No superuser is created; no data files are committed.
+  - [x] `README.md` documents the command.
+  - [x] A test runs the command.
 
 ## TASK-13: Demo mode and deployment
 - Status: todo
