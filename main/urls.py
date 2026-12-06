@@ -15,4 +15,9 @@ urlpatterns = [
     path('posts/<int:pk>/', views.post_detail, name='post_detail'),
     path('posts/<int:pk>/edit/', views.post_edit, name='post_edit'),
     path('posts/<int:pk>/delete/', views.post_delete, name='post_delete'),
+    path('people/', views.people, name='people'),
+    path('friends/<str:username>/request/', views.friend_request, name='friend_request'),
+    path('friends/<str:username>/accept/', views.friend_accept, name='friend_accept'),
+    path('friends/<str:username>/decline/', views.friend_decline, name='friend_decline'),
+    path('friends/<str:username>/remove/', views.friend_remove, name='friend_remove'),
 ]

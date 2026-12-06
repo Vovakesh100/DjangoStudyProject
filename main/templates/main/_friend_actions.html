@@ -1,0 +1,28 @@
+{% if relation == 'received' %}
+<p>Sent you a friend request.</p>
+<form method="post" action="{% url 'friend_accept' person.username %}">
+    {% csrf_token %}
+    <button type="submit" aria-label="Accept request: {{ person.username }}">Accept request</button>
+</form>
+<form method="post" action="{% url 'friend_decline' person.username %}">
+    {% csrf_token %}
+    <button type="submit" aria-label="Decline request: {{ person.username }}">Decline request</button>
+</form>
+{% elif relation == 'sent' %}
+<p>Friend request sent.</p>
+<form method="post" action="{% url 'friend_remove' person.username %}">
+    {% csrf_token %}
+    <button type="submit" aria-label="Cancel request: {{ person.username }}">Cancel request</button>
+</form>
+{% elif relation == 'friends' %}
+<p>You are friends.</p>
+<form method="post" action="{% url 'friend_remove' person.username %}">
+    {% csrf_token %}
+    <button type="submit" aria-label="Remove friend: {{ person.username }}">Remove friend</button>
+</form>
+{% elif person.is_active %}
+<form method="post" action="{% url 'friend_request' person.username %}">
+    {% csrf_token %}
+    <button type="submit" aria-label="Add friend: {{ person.username }}">Add friend</button>
+</form>
+{% endif %}

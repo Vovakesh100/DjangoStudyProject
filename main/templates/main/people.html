@@ -1,0 +1,33 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}People{% endblock %}
+
+{% block content %}
+    <h1>People</h1>
+    {% if incoming %}
+    <h2>Friend requests</h2>
+    <ul>
+        {% for person in incoming %}
+        <li>
+            <a href="{% url 'profile' person.username %}">{{ person.profile.display_name|default:person.username }}</a>
+            {% include 'main/_friend_actions.html' with relation=person.relation %}
+        </li>
+        {% endfor %}
+    </ul>
+    <h2>Everyone</h2>
+    {% endif %}
+    <ul>
+        {% for person in people %}
+        <li>
+            <a href="{% url 'profile' person.username %}">{{ person.profile.display_name|default:person.username }}</a>
+            {% if person.relation == 'received' %}
+            <p>Sent you a friend request, see above.</p>
+            {% else %}
+            {% include 'main/_friend_actions.html' with relation=person.relation %}
+            {% endif %}
+        </li>
+        {% empty %}
+        <li>No other users yet.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

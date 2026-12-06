@@ -10,6 +10,8 @@
     {% if profile.city %}<p>City: {{ profile.city }}</p>{% endif %}
     {% if profile.user == user %}
     <p><a href="{% url 'profile_edit' %}">Edit profile</a></p>
+    {% else %}
+    {% include 'main/_friend_actions.html' with person=profile.user %}
     {% endif %}
     <h2>Posts</h2>
     {% if profile.user == user %}

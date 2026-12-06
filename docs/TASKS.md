@@ -104,16 +104,16 @@ Checks required for every PR (from `CLAUDE.md`): `python manage.py check --deplo
   - [x] Migration included; tests cover create, edit/delete by author, and rejection for others.
 
 ## TASK-08: Friends
-- Status: todo
+- Status: done
 - Role: Developer
 - Branch: task/task-08-friends
 - Goal: Friend requests between users.
 - Acceptance criteria:
-  - [ ] A user can send, accept, decline and remove a friend relation; each action is a `POST`.
-  - [ ] A People page lists users with the friend action for each.
-  - [ ] A user cannot send a request to themselves or create a duplicate.
-  - [ ] Only the recipient can accept or decline a request.
-  - [ ] Migration included; tests cover each action and the rejection cases.
+  - [x] A user can send, accept, decline and remove a friend relation; each action is a `POST`.
+  - [x] A People page lists users with the friend action for each.
+  - [x] A user cannot send a request to themselves or create a duplicate.
+  - [x] Only the recipient can accept or decline a request.
+  - [x] Migration included; tests cover each action and the rejection cases.
 
 ## TASK-09: Feed
 - Status: todo

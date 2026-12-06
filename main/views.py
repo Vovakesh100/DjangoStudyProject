@@ -1,12 +1,19 @@
+from contextlib import suppress
+
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import User
+from django.db import IntegrityError, transaction
+from django.db.models import Q
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_POST, require_safe
 
 from .forms import PostForm, ProfileForm
-from .models import Post, Profile
+from .models import Friendship, Post, Profile
 
 
 # Create your views here.
@@ -36,7 +43,8 @@ def profile(request, username):
     shown = get_object_or_404(Profile.objects.select_related('user'), user__username=username)
     posts = shown.user.posts.select_related('author__profile')
     return render(request, 'main/profile.html',
-                  {'profile': shown, 'posts': posts, 'form': PostForm()})
+                  {'profile': shown, 'posts': posts, 'form': PostForm(),
+                   'relation': _relations(request.user).get(shown.user_id)})
 
 
 @login_required
@@ -79,3 +87,80 @@ def post_edit(request, pk):
 def post_delete(request, pk):
     get_object_or_404(Post, pk=pk, author=request.user).delete()
     return redirect('profile', request.user.username)
+
+
+def _relations(me):
+    """Map the other user's id to 'friends', 'sent' or 'received'."""
+    relations = {}
+    for friendship in Friendship.objects.filter(Q(from_user=me) | Q(to_user=me)):
+        sent = friendship.from_user_id == me.pk
+        other_id = friendship.to_user_id if sent else friendship.from_user_id
+        pending = 'sent' if sent else 'received'
+        relations[other_id] = 'friends' if friendship.accepted else pending
+    return relations
+
+
+@login_required
+@require_safe
+def people(request):
+    # shortcut: no pagination, add it when the list outgrows one page.
+    users = list(User.objects.filter(is_active=True, is_staff=False)
+                 .exclude(pk=request.user.pk).select_related('profile').order_by('username'))
+    relations = _relations(request.user)
+    for person in users:
+        person.relation = relations.get(person.pk)
+    # Not taken from the directory: staff are hidden there, but their requests need an answer.
+    incoming = list(User.objects.filter(is_active=True, friendships_sent__to_user=request.user,
+                                        friendships_sent__accepted=False)
+                    .select_related('profile').order_by('username'))
+    for person in incoming:
+        person.relation = 'received'
+    return render(request, 'main/people.html', {'people': users, 'incoming': incoming})
+
+
+def _back(request, username):
+    referer = request.META.get('HTTP_REFERER')
+    if url_has_allowed_host_and_scheme(referer, {request.get_host()}, request.is_secure()):
+        return redirect(referer)
+    return redirect('profile', username)
+
+
+@login_required
+@require_POST
+def friend_request(request, username):
+    other = get_object_or_404(User, username=username, is_active=True)
+    # The database constraints refuse self and duplicate requests, also concurrent ones.
+    with suppress(IntegrityError), transaction.atomic():
+        Friendship.objects.create(from_user=request.user, to_user=other)
+    return _back(request, username)
+
+
+def _incoming_request(request, username):
+    return Friendship.objects.filter(from_user__username=username, to_user=request.user,
+                                     accepted=False)
+
+
+@login_required
+@require_POST
+def friend_accept(request, username):
+    if not _incoming_request(request, username).update(accepted=True):
+        raise Http404
+    return _back(request, username)
+
+
+@login_required
+@require_POST
+def friend_decline(request, username):
+    if not _incoming_request(request, username).delete()[0]:
+        raise Http404
+    return _back(request, username)
+
+
+@login_required
+@require_POST
+def friend_remove(request, username):
+    other = get_object_or_404(User, username=username)
+    removable = Q(accepted=True) | Q(from_user=request.user)
+    if not Friendship.between(request.user, other).filter(removable).delete()[0]:
+        raise Http404
+    return _back(request, username)

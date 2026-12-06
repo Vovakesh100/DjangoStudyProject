@@ -42,3 +42,13 @@ Scenarios are added when the matching task is done.
   4. Log out, log in as the first user and open the address of that post.
   5. Log in again as the second user and press "Delete post".
 - Expected result: step 2 shows the post on your profile with both lines. Step 3 opens the post with the new text. Step 4 shows the post without "Edit post" or "Delete post". Step 5 removes the post from your profile.
+
+## SC-04: Send, accept and remove a friend request
+- Page or feature: `/people/`, `/users/<username>/` (TASK-08)
+- Steps:
+  1. Register three made-up users, then stay signed in as the third one.
+  2. Press "People" in the navigation and press "Add friend" next to the first and the second user.
+  3. Press "Cancel request" next to the second user.
+  4. Log out, log in as the first user, press "People" and press "Accept request".
+  5. Open the profile of the third user and press "Remove friend".
+- Expected result: step 2 shows "Friend request sent." next to both users, and you are not in the list. Step 3 shows "Add friend" again for the second user. Step 4 lists the request under "Friend requests", and accepting it shows "You are friends.". Step 5 stays on the profile and shows "Add friend".
