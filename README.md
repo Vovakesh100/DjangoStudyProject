@@ -41,6 +41,8 @@ python manage.py seed_demo
 
 It creates the `demo` account and invented users with profiles, posts, comments, likes, friends of `demo` and one pending friend request. Only `demo` can log in, and no account is staff. It is safe to run again: nothing is duplicated, and the `demo` password is reset to the variable's value.
 
+Run it only on a fresh or demo-only database. An existing non-staff `demo` account gets its password reset, and the command stops, changing nothing, if one of the invented usernames belongs to an account with a password. If a seeded post or comment has been edited, a rerun adds the original again.
+
 ## Checks
 
 Load `.env` first (see above), then:

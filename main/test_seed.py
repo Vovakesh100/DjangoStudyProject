@@ -79,3 +79,19 @@ class SeedDemoTests(SecureTestCase):
         admin.refresh_from_db()
         self.assertTrue(admin.check_password(self.password))
         self.assertEqual(counts(), [1, 0, 0, 0, 0])
+
+    def test_rerun_survives_duplicated_seeded_text(self):
+        seed(self.password)
+        post = Post.objects.filter(author__username='demo').get()
+        Post.objects.create(author=post.author, text=post.text)
+        comment = Comment.objects.first()
+        Comment.objects.create(post=comment.post, author=comment.author, text=comment.text)
+        before = counts()
+        seed(self.password)
+        self.assertEqual(counts(), before)
+
+    def test_refuses_to_use_a_real_account_with_an_invented_name(self):
+        User.objects.create_user('juniper', password=self.password)
+        with self.assertRaises(CommandError):
+            seed(self.password)
+        self.assertEqual(counts(), [1, 0, 0, 0, 0])

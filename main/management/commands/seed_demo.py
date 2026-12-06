@@ -85,11 +85,15 @@ class Command(BaseCommand):
                                           accepted=name in FRIENDS)
 
         for author, text, likers, comments in POSTS:
-            post, _ = Post.objects.get_or_create(author=users[author], text=text)
+            # Not get_or_create: demo visitors can duplicate a seeded text.
+            # The oldest match is the seeded one.
+            post = (Post.objects.filter(author=users[author], text=text).order_by('pk').first()
+                    or Post.objects.create(author=users[author], text=text))
             for name in likers:
                 Like.objects.get_or_create(post=post, user=users[name])
             for name, comment in comments:
-                Comment.objects.get_or_create(post=post, author=users[name], text=comment)
+                if not Comment.objects.filter(post=post, author=users[name], text=comment).exists():
+                    Comment.objects.create(post=post, author=users[name], text=comment)
 
         self.stdout.write(self.style.SUCCESS('Demo data is ready. Log in as "demo".'))
 
@@ -99,4 +103,6 @@ class Command(BaseCommand):
         if created:
             Profile.objects.filter(user=user).update(
                 display_name=display_name, city=city, bio=bio)
+        elif username != 'demo' and user.has_usable_password():
+            raise CommandError(f'"{username}" is an existing account; nothing was changed.')
         return user
