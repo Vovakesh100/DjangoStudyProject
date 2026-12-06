@@ -59,6 +59,12 @@ class FriendTests(SecureTestCase):
         self.assertEqual(self.act('friend_accept', 'bob').status_code, 404)
         self.assertFalse(Friendship.objects.exists())
 
+    def test_answering_an_accepted_request_is_404_and_keeps_it(self):
+        Friendship.objects.create(from_user=self.bob, to_user=self.alice, accepted=True)
+        for name in ('friend_accept', 'friend_decline'):
+            self.assertEqual(self.act(name, 'bob').status_code, 404)
+        self.assertTrue(Friendship.objects.get().accepted)
+
     def test_sender_can_cancel_but_recipient_cannot_remove_pending(self):
         Friendship.objects.create(from_user=self.bob, to_user=self.alice)
         self.assertEqual(self.act('friend_remove', 'bob').status_code, 404)
