@@ -1,0 +1,15 @@
+<article>
+    <p>
+        <a href="{% url 'profile' post.author.username %}">{{ post.author.profile.display_name|default:post.author.username }}</a>
+        &middot;
+        <a href="{% url 'post_detail' post.pk %}"><time datetime="{{ post.created_at|date:'c' }}">{{ post.created_at|date:'j M Y, H:i' }} UTC</time></a>
+    </p>
+    <p>{{ post.text|linebreaksbr }}</p>
+    {% if post.author == user %}
+    <p><a href="{% url 'post_edit' post.pk %}">Edit post</a></p>
+    <form method="post" action="{% url 'post_delete' post.pk %}">
+        {% csrf_token %}
+        <button type="submit">Delete post</button>
+    </form>
+    {% endif %}
+</article>

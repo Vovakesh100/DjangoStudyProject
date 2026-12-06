@@ -92,16 +92,16 @@ Checks required for every PR (from `CLAUDE.md`): `python manage.py check --deplo
   - [x] Tests cover view, edit own, and edit someone else's (rejected).
 
 ## TASK-07: Posts
-- Status: todo
+- Status: done
 - Role: Developer
 - Branch: task/task-07-posts
 - Goal: Post model with create, view, edit and delete.
 - Acceptance criteria:
-  - [ ] Post has an author, text and creation time.
-  - [ ] Create, edit and delete are `POST` requests with CSRF protection.
-  - [ ] Only the author can edit or delete a post; other users are rejected on the server.
-  - [ ] User text is escaped in templates (no `|safe`, no `mark_safe`).
-  - [ ] Migration included; tests cover create, edit/delete by author, and rejection for others.
+  - [x] Post has an author, text and creation time.
+  - [x] Create, edit and delete are `POST` requests with CSRF protection.
+  - [x] Only the author can edit or delete a post; other users are rejected on the server.
+  - [x] User text is escaped in templates (no `|safe`, no `mark_safe`).
+  - [x] Migration included; tests cover create, edit/delete by author, and rejection for others.
 
 ## TASK-08: Friends
 - Status: todo
