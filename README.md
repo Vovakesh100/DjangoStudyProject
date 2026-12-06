@@ -1,6 +1,6 @@
 # DjangoStudyProject
 
-A learning project in Django 6.0 that shows practical Django skills. The target is a small social network (accounts, profiles, posts, feed, comments, likes, friends). Currently there is one app, `main`, with two pages and user accounts: registration (`/accounts/register/`), login (`/accounts/login/`) and logout. All data is synthetic.
+A learning project in Django 6.0 that shows practical Django skills. The target is a small social network (accounts, profiles, posts, feed, comments, likes, friends). Currently there is one app, `main`, with two pages, user accounts: registration (`/accounts/register/`), login (`/accounts/login/`) and logout, and user profiles: view (`/users/<username>/`, signed-in users only) and edit your own (`/profile/edit/`). All data is synthetic.
 
 Rules for contributors and AI agents are in `CLAUDE.md`; the task list is in `docs/TASKS.md`.
 

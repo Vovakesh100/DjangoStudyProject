@@ -80,16 +80,16 @@ Checks required for every PR (from `CLAUDE.md`): `python manage.py check --deplo
   - [x] Tests cover registration, login, logout and invalid input.
 
 ## TASK-06: Profile
-- Status: todo
+- Status: done
 - Role: Developer
 - Branch: task/task-06-profile
 - Goal: A profile model linked to the user, a profile page and an edit form.
 - Acceptance criteria:
-  - [ ] Profile model is linked to the user and created for each new user; fields are defined by the Tech Lead in the PR description before coding (no image field, see OQ-01).
-  - [ ] Profile page is visible to signed-in users.
-  - [ ] A user can edit only their own profile; editing another profile is rejected on the server.
-  - [ ] Migration included; `makemigrations --check` is clean.
-  - [ ] Tests cover view, edit own, and edit someone else's (rejected).
+  - [x] Profile model is linked to the user and created for each new user; fields are defined by the Tech Lead in the PR description before coding (no image field, see OQ-01).
+  - [x] Profile page is visible to signed-in users.
+  - [x] A user can edit only their own profile; editing another profile is rejected on the server.
+  - [x] Migration included; `makemigrations --check` is clean.
+  - [x] Tests cover view, edit own, and edit someone else's (rejected).
 
 ## TASK-07: Posts
 - Status: todo
