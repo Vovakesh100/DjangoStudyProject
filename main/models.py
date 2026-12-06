@@ -1,6 +1,6 @@
 from django.contrib.auth.models import User
 from django.db import models
-from django.db.models import Count, F, Q
+from django.db.models import Count, Exists, F, OuterRef, Q
 from django.db.models.functions import Greatest, Least
 from django.db.models.signals import post_save
 from django.dispatch import receiver
@@ -29,11 +29,13 @@ def create_profile(sender, instance, created, raw, **kwargs):
 
 
 class PostQuerySet(models.QuerySet):
-    def for_display(self):
+    def for_display(self, viewer):
         """Everything _post.html needs, without per-post queries."""
         # Meta.ordering is dropped from grouped queries, so order explicitly.
         return (self.select_related('author__profile')
-                .annotate(comment_count=Count('comments', distinct=True))
+                .annotate(comment_count=Count('comments', distinct=True),
+                          like_count=Count('likes', distinct=True),
+                          liked=Exists(Like.objects.filter(post=OuterRef('pk'), user=viewer)))
                 .order_by(*self.model._meta.ordering))
 
 
@@ -62,6 +64,19 @@ class Comment(models.Model):
 
     def __str__(self):
         return f'{self.author.username}: {self.text[:30]}'
+
+
+class Like(models.Model):
+    post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name='likes')
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='likes')
+
+    class Meta:
+        constraints = (
+            models.UniqueConstraint(fields=('post', 'user'), name='unique_like'),
+        )
+
+    def __str__(self):
+        return f'{self.user.username} likes post {self.post_id}'
 
 
 class Friendship(models.Model):

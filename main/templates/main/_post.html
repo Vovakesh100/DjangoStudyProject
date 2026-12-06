@@ -6,6 +6,13 @@
     </p>
     <p>{{ post.text|linebreaksbr }}</p>
     <p><a href="{% url 'post_detail' post.pk %}">{{ post.comment_count }} comment{{ post.comment_count|pluralize }}</a></p>
+    <p>{{ post.like_count }} like{{ post.like_count|pluralize }}</p>
+    <form method="post" action="{% if post.liked %}{% url 'post_unlike' post.pk %}{% else %}{% url 'post_like' post.pk %}{% endif %}">
+        {% csrf_token %}
+        {# Empty on a re-rendered POST page, whose URL does not accept the GET after the redirect. #}
+        <input type="hidden" name="next" value="{% if request.method == 'GET' %}{{ request.get_full_path }}{% endif %}">
+        <button type="submit">{% if post.liked %}Unlike{% else %}Like{% endif %}</button>
+    </form>
     {% if post.author == user %}
     <p><a href="{% url 'post_edit' post.pk %}">Edit post</a></p>
     <form method="post" action="{% url 'post_delete' post.pk %}">

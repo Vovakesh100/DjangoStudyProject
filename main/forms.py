@@ -9,6 +9,10 @@ class ProfileForm(forms.ModelForm):
         fields = ('display_name', 'bio', 'city')
 
 
+class NextForm(forms.Form):
+    next = forms.CharField(required=False)
+
+
 class PostForm(forms.ModelForm):
     class Meta:
         model = Post
