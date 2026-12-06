@@ -75,3 +75,14 @@ Entry format:
 - Recommendation: Option 1. No Figma link exists in the repository.
 - Answer: Accepted autonomously (option 1) in TASK-04. Decisions are in `docs/DESIGN.md` and can be aligned with Figma later.
 
+
+## OQ-07: Where is the live demo hosted?
+- Status: open
+- Needs owner: yes (new dependencies, a hosting account and secrets)
+- Options (prices and limits must be checked on the provider's site before choosing):
+  1. PythonAnywhere. Free tier at the time of writing, keeps the SQLite file, provides HTTPS and serves static files, so no new runtime dependency. Data reset: delete `db.sqlite3`, run `migrate` and `seed_demo`.
+  2. Render or a similar platform. Needs a production server and static file serving (`gunicorn`, `whitenoise`). A free instance does not keep local files, so the data resets on restart and must be seeded at start.
+  3. A small VPS. Paid, most setup work (web server, certificate, updates), full control.
+- Recommendation: Option 1. It needs the least code and no new dependency.
+- Also decide before going public: there is no rate limit on login.
+- Answer:

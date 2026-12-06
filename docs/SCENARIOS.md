@@ -93,7 +93,7 @@ Scenarios that register users need registration open: `DJANGO_DEBUG=1` or `DJANG
 ## SC-09: Close registration
 - Page or feature: `/accounts/register/`, `/accounts/login/` (TASK-13)
 - Steps:
-  1. Run the site with debug off and `DJANGO_REGISTRATION_OPEN` unset.
+  1. On the deployed HTTPS demo, with `DJANGO_REGISTRATION_OPEN` unset (locally the automated tests cover this: `runserver` has no HTTPS and debug mode keeps registration open).
   2. Open the login page.
   3. Open `/accounts/register/`.
 - Expected result: step 2 shows no "Register" link and an existing account can still log in. Step 3 shows "Not Found".
