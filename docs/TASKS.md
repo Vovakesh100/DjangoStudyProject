@@ -183,7 +183,7 @@ Checks required for every PR (from `CLAUDE.md`): `python manage.py check --deplo
 ## TASK-15: Demo sign-in hint
 - Status: done
 - Role: Developer
-- Branch: task/task-15-demo-hint
+- Branch: task/task-15-demo-hint, task/task-15-hint-lines
 - Goal: A visitor of the public demo can sign in without asking the owner for the password.
 - Acceptance criteria:
   - [x] With `DJANGO_SHOW_DEMO_LOGIN=1` the login page shows the `demo` sign-in; otherwise it shows nothing.
