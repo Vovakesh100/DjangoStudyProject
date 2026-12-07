@@ -31,6 +31,8 @@ def index(request):
 def register(request):
     if not settings.REGISTRATION_OPEN:
         raise Http404
+    if request.user.is_authenticated:
+        return redirect('index')
     form = UserCreationForm(request.POST or None)
     if request.method == 'POST' and form.is_valid():
         login(request, form.save())
@@ -41,7 +43,8 @@ def register(request):
 @login_required
 @require_safe
 def profile(request, username):
-    shown = get_object_or_404(Profile.objects.select_related('user'), user__username=username)
+    owner = get_object_or_404(User, username=username, is_active=True)
+    shown, _ = Profile.objects.get_or_create(user=owner)
     posts = shown.user.posts.for_display(request.user)
     return render(request, 'main/profile.html',
                   {'profile': shown, 'posts': posts, 'form': PostForm(),
@@ -86,7 +89,7 @@ def _render_post(request, pk, form):
 @login_required
 @require_POST
 def comment_create(request, pk):
-    post = get_object_or_404(Post, pk=pk)
+    post = get_object_or_404(Post.objects.visible(), pk=pk)
     form = CommentForm(request.POST, instance=Comment(post=post, author=request.user))
     if form.is_valid():
         form.save()
@@ -113,14 +116,14 @@ def _after_like(request, pk):
 @login_required
 @require_POST
 def post_like(request, pk):
-    Like.objects.get_or_create(post=get_object_or_404(Post, pk=pk), user=request.user)
+    Like.objects.get_or_create(post=get_object_or_404(Post.objects.visible(), pk=pk), user=request.user)
     return _after_like(request, pk)
 
 
 @login_required
 @require_POST
 def post_unlike(request, pk):
-    Like.objects.filter(post=get_object_or_404(Post, pk=pk), user=request.user).delete()
+    Like.objects.filter(post=get_object_or_404(Post.objects.visible(), pk=pk), user=request.user).delete()
     return _after_like(request, pk)
 
 
@@ -195,7 +198,8 @@ def _incoming_request(request, username):
 @login_required
 @require_POST
 def friend_accept(request, username):
-    if not _incoming_request(request, username).update(accepted=True):
+    pending = _incoming_request(request, username).filter(from_user__is_active=True)
+    if not pending.update(accepted=True):
         raise Http404
     return _back(request, username)
 

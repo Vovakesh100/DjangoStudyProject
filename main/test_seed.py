@@ -74,6 +74,12 @@ class SeedDemoTests(SecureTestCase):
         self.assertEqual(usable, ['demo'])
         self.assertTrue(User.objects.get(username='demo').check_password(self.password))
 
+    def test_rerun_reactivates_demo(self):
+        seed(self.password)
+        User.objects.filter(username='demo').update(is_active=False)
+        seed(self.password)
+        self.assertTrue(self.client.login(username='demo', password=self.password))
+
     def test_demo_feed_is_not_empty(self):
         seed(self.password)
         self.client.force_login(User.objects.get(username='demo'))

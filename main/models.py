@@ -29,10 +29,14 @@ def create_profile(sender, instance, created, raw, **kwargs):
 
 
 class PostQuerySet(models.QuerySet):
+    def visible(self):
+        """Posts of deactivated users are hidden everywhere."""
+        return self.filter(author__is_active=True)
+
     def for_display(self, viewer):
         """Everything _post.html needs, without per-post queries."""
         # Meta.ordering is dropped from grouped queries, so order explicitly.
-        return (self.select_related('author__profile')
+        return (self.visible().select_related('author__profile')
                 .annotate(comment_count=Count('comments', distinct=True),
                           like_count=Count('likes', distinct=True),
                           liked=Exists(Like.objects.filter(post=OuterRef('pk'), user=viewer)))
@@ -103,5 +107,6 @@ class Friendship(models.Model):
 
 
 def friend_ids(user):
-    pairs = Friendship.objects.filter(Q(from_user=user) | Q(to_user=user), accepted=True)
+    pairs = Friendship.objects.filter(Q(from_user=user) | Q(to_user=user), accepted=True,
+                                      from_user__is_active=True, to_user__is_active=True)
     return {pk for pair in pairs.values_list('from_user', 'to_user') for pk in pair} - {user.pk}

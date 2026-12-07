@@ -19,6 +19,12 @@ class AccountTests(SecureTestCase):
         self.assertEqual(self.register(password1='123', password2='123').status_code, 200)
         self.assertFalse(User.objects.exists())
 
+    def test_signed_in_user_is_sent_from_register_to_the_feed(self):
+        self.client.force_login(User.objects.create_user('bob', password=PASSWORD))
+        for response in (self.client.get(reverse('register')), self.register()):
+            self.assertRedirects(response, reverse('index'), fetch_redirect_response=False)
+        self.assertFalse(User.objects.filter(username='alice').exists())
+
     def test_login_and_logout(self):
         User.objects.create_user('alice', password=PASSWORD)
         response = self.client.post(reverse('login'),

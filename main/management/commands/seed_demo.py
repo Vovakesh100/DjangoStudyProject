@@ -78,7 +78,8 @@ class Command(BaseCommand):
         if demo.is_staff or demo.is_superuser:
             raise CommandError('The existing "demo" account is staff; nothing was changed.')
         demo.set_password(password)
-        demo.save(update_fields=['password'])
+        demo.is_active = True
+        demo.save(update_fields=['password', 'is_active'])
 
         for name in (*FRIENDS, PENDING):
             # The pair may already exist in either direction.
