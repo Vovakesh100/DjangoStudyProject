@@ -4,6 +4,26 @@ A learning project in Django 6.0 that shows practical Django skills. The target 
 
 Rules for contributors and AI agents are in `CLAUDE.md`; the task list is in `docs/TASKS.md`.
 
+## Features
+
+- Registration (can be closed), login and logout with `django.contrib.auth`.
+- Profiles with a display name, bio, city and an initials avatar.
+- Posts: write, edit and delete your own.
+- Friend requests: send, cancel, accept, decline and remove.
+- A feed of your own and your friends' posts, 20 per page.
+- Comments and likes on posts.
+- A command that fills the site with synthetic demo data.
+
+## Screenshots
+
+Taken from the demo data, signed in as `demo`.
+
+![Feed: the new-post form above friends' posts with comment and like counts](docs/screenshots/feed.png)
+
+![Profile of an invented friend: initials avatar, bio, city, friend status and posts](docs/screenshots/profile.png)
+
+![People page: one incoming friend request above the list of users and their friend status](docs/screenshots/people.png)
+
 ## Environment variables
 
 The project does not start without `DJANGO_SECRET_KEY`. Names only are listed in `.env.example`.

@@ -9,6 +9,9 @@ Entry format:
 
 | File | Source URL | Author | Licence | Why it is here |
 | --- | --- | --- | --- | --- |
+| `docs/screenshots/feed.png` | None (screenshot of this project) | Project agents | Our own work | README screenshot of the feed |
+| `docs/screenshots/profile.png` | None (screenshot of this project) | Project agents | Our own work | README screenshot of the profile page |
+| `docs/screenshots/people.png` | None (screenshot of this project) | Project agents | Our own work | README screenshot of the People page |
 
 ## Removed assets
 
