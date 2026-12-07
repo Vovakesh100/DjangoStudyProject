@@ -10,7 +10,7 @@
     <p class="meta">@{{ profile.user.username }}</p>
     </div>
     </div>
-    {% if profile.bio %}<p>{{ profile.bio }}</p>{% endif %}
+    {% if profile.bio %}<p>{{ profile.bio|linebreaksbr }}</p>{% endif %}
     {% if profile.city %}<p>City: {{ profile.city }}</p>{% endif %}
     {% if profile.user == user %}
     <p><a href="{% url 'profile_edit' %}">Edit profile</a></p>

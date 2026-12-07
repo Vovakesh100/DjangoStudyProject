@@ -9,7 +9,10 @@
     <ul class="people">
         {% for person in incoming %}
         <li class="person">
-            <a href="{% url 'profile' person.username %}">{{ person.profile.display_name|default:person.username }}</a>
+            <span>
+                <a href="{% url 'profile' person.username %}">{{ person.profile.display_name|default:person.username }}</a>
+                <span class="meta">@{{ person.username }}</span>
+            </span>
             <div class="actions">
             {% include 'main/_friend_actions.html' with relation=person.relation %}
             </div>
@@ -21,7 +24,10 @@
     <ul class="people">
         {% for person in people %}
         <li class="person">
-            <a href="{% url 'profile' person.username %}">{{ person.profile.display_name|default:person.username }}</a>
+            <span>
+                <a href="{% url 'profile' person.username %}">{{ person.profile.display_name|default:person.username }}</a>
+                <span class="meta">@{{ person.username }}</span>
+            </span>
             <div class="actions">
             {% if person.relation == 'received' %}
             <p class="status">Sent you a friend request, see above.</p>

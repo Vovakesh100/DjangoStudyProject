@@ -16,10 +16,14 @@
     </form>
     {% if post.author == user %}
     <p><a href="{% url 'post_edit' post.pk %}">Edit post</a></p>
-    <form method="post" action="{% url 'post_delete' post.pk %}">
-        {% csrf_token %}
-        <button type="submit" class="button-secondary">Delete post</button>
-    </form>
+    <details class="confirm">
+        <summary>Delete post</summary>
+        <form method="post" action="{% url 'post_delete' post.pk %}">
+            {% csrf_token %}
+            <p>This cannot be undone.</p>
+            <button type="submit" class="button-secondary">Yes, delete</button>
+        </form>
+    </details>
     {% endif %}
     </div>
 </article>

@@ -56,6 +56,7 @@ Scale in pixels: 4, 8, 16, 24, 32 (`--space-1` to `--space-5`). Border radius 8p
 - **Errors** (`.errorlist`, `[aria-invalid="true"]`): the message text with a 4px bar and bold weight; the invalid field gets a 2px border.
 - **Buttons**: filled primary for the main action (white text 6.7:1). `.button-secondary` (and the nav's "Log out") is outlined, for like, delete, decline, cancel and remove.
 - **Action row** (`.actions`): wrapping row of links, counts, status text and buttons.
+- **Delete confirmation** (`.confirm`): a native `<details>`; the "Delete post" summary opens a warning and a "Yes, delete" button. Works with the keyboard and without JavaScript.
 - **Post** (`.post`): bordered card with an author and time line (`.meta`), the text and an action row.
 - **Comment** (`.comment`): tinted block with a left bar; muted text on it 6.96:1, links 6.19:1.
 - **People list** (`.people`, `.person`): rows with the name and the friend actions, divided by borders.

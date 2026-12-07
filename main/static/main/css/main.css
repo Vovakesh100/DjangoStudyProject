@@ -221,6 +221,18 @@ button:hover {
     margin: 0;
 }
 
+/* Confirmation before deleting: the native marker shows whether it is open. */
+
+.confirm summary {
+    color: var(--color-primary);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.confirm summary:hover {
+    color: var(--color-primary-hover);
+}
+
 /* Posts and comments */
 
 .post,

@@ -42,8 +42,8 @@ Scenarios that register users need registration open: `DJANGO_DEBUG=1` or `DJANG
   2. Press "My profile", type two lines of made-up text and press "Publish".
   3. Press "Edit post", change the text and save.
   4. Log out, log in as the first user and open the address of that post.
-  5. Log in again as the second user and press "Delete post".
-- Expected result: step 2 shows the post on your profile with both lines. Step 3 opens the post with the new text. Step 4 shows the post without "Edit post" or "Delete post". Step 5 removes the post from your profile.
+  5. Log in again as the second user, press "Delete post", then "Yes, delete".
+- Expected result: step 2 shows the post on your profile with both lines. Step 3 opens the post with the new text. Step 4 shows the post without "Edit post" or "Delete post". In step 5, "Delete post" only opens the confirmation; "Yes, delete" removes the post from your profile.
 
 ## SC-04: Send, accept and remove a friend request
 - Page or feature: `/people/`, `/users/<username>/` (TASK-08)

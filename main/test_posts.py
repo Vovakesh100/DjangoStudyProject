@@ -99,3 +99,15 @@ class PostTests(SecureTestCase):
         self.assertContains(response, f'action="{reverse("post_create")}"')
         self.assertContains(response, f'href="{reverse("post_edit", args=[own.pk])}"')
         self.assertContains(response, f'action="{reverse("post_delete", args=[own.pk])}"')
+
+    def test_delete_is_behind_a_confirmation(self):
+        own = Post.objects.create(author=self.alice, text='a')
+        response = self.client.get(reverse('post_detail', args=[own.pk]))
+        self.assertContains(response, '<summary>Delete post</summary>')
+        self.assertContains(response, 'Yes, delete</button>')
+
+    def test_post_and_comment_boxes_have_their_own_labels(self):
+        response = self.client.get(reverse('post_detail', args=[self.post.pk]))
+        self.assertContains(response, '>Comment:</label>')
+        self.assertContains(response, '<textarea name="text"')
+        self.assertContains(self.client.get(reverse('index')), '>Post text:</label>')
