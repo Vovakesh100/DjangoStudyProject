@@ -78,6 +78,10 @@ python manage.py seed_demo
 
 Create no staff or superuser account on a public demo database.
 
+## Live demo
+
+How to put the demo on PythonAnywhere is in `docs/DEPLOY.md`.
+
 ## Checks
 
 Load `.env` first (see above), then:
