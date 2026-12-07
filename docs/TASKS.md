@@ -161,14 +161,14 @@ Checks required for every PR (from `CLAUDE.md`): `python manage.py check --deplo
   - [x] A test runs the command.
 
 ## TASK-13: Demo mode and deployment
-- Status: in progress
+- Status: done
 - Role: Developer
-- Branch: task/task-13-demo, task/task-13-deploy, task/task-13-demo-link
+- Branch: task/task-13-demo, task/task-13-deploy, task/task-13-demo-link, task/task-13-close
 - Goal: Registration can be closed for a public demo, and the demo is deployed.
 - Acceptance criteria:
   - [x] Registration is closed in production unless `DJANGO_REGISTRATION_OPEN` is `1`.
   - [x] The owner has chosen the hosting service and approved its dependencies.
-  - [ ] The demo is reachable and its data can be reset. Deployed 2026-12-07; `demo` sign-in not yet confirmed on the live site.
+  - [x] The demo is reachable and its data can be reset. Deployed and `demo` sign-in confirmed 2026-12-07; the reset steps are in `docs/DEPLOY.md` (the database removal itself has not been run on the live site).
 
 ## TASK-14: Visual polish and README screenshots
 - Status: done
