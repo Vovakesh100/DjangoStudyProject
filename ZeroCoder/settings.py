@@ -43,6 +43,12 @@ if not DEBUG and not ALLOWED_HOSTS:
 # Anyone can create an account in local development; a public demo has to opt in.
 REGISTRATION_OPEN = DEBUG or os.environ.get('DJANGO_REGISTRATION_OPEN') == '1'
 
+# A public demo can show the `demo` sign-in on the login page. Off unless asked for.
+DEMO_LOGIN_PASSWORD = (
+    os.environ.get('DJANGO_DEMO_PASSWORD', '')
+    if os.environ.get('DJANGO_SHOW_DEMO_LOGIN') == '1' else ''
+)
+
 
 # Application definition
 

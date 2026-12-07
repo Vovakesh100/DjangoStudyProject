@@ -33,7 +33,8 @@ The project does not start without `DJANGO_SECRET_KEY`. Names only are listed in
 | `DJANGO_SECRET_KEY` | Required. No default. Generate one: `python -c "import secrets; print(secrets.token_urlsafe(50))"` |
 | `DJANGO_DEBUG` | Debug mode is on only when this is exactly `1`. Anything else, or unset, means off. |
 | `DJANGO_ALLOWED_HOSTS` | Comma-separated host names. Required when debug is off; the project refuses to start with an empty list. |
-| `DJANGO_DEMO_PASSWORD` | Used only by `seed_demo`: the password of the `demo` account. It must pass the password validators. |
+| `DJANGO_DEMO_PASSWORD` | The password of the `demo` account, set by `seed_demo`. It must pass the password validators. |
+| `DJANGO_SHOW_DEMO_LOGIN` | When exactly `1`, the login page shows `demo` and the value of `DJANGO_DEMO_PASSWORD` to everyone. For a public demo only. |
 | `DJANGO_REGISTRATION_OPEN` | With debug off, registration is closed (the page returns 404) unless this is exactly `1`. With debug on, it is always open. |
 
 With debug off, the project redirects HTTP to HTTPS, sets secure cookies, HSTS (3600 seconds, with subdomains), `nosniff`, `Referrer-Policy: same-origin` and `X-Frame-Options: DENY`.
@@ -82,7 +83,7 @@ Create no staff or superuser account on a public demo database.
 
 https://vovakesh100.pythonanywhere.com/
 
-Sign in as `demo`; ask the owner for the password. Registration is closed. How the demo is deployed, updated and reset is in `docs/DEPLOY.md`.
+The login page shows the `demo` sign-in. Registration is closed. How the demo is deployed, updated and reset is in `docs/DEPLOY.md`.
 
 ## Checks
 

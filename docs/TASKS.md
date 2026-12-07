@@ -179,3 +179,12 @@ Checks required for every PR (from `CLAUDE.md`): `python manage.py check --deplo
   - [x] Forms, buttons, posts, avatars and the People list follow `docs/DESIGN.md`.
   - [x] The scenarios pass at desktop and 375px width.
   - [x] `README.md` has screenshots and a feature list.
+
+## TASK-15: Demo sign-in hint
+- Status: done
+- Role: Developer
+- Branch: task/task-15-demo-hint
+- Goal: A visitor of the public demo can sign in without asking the owner for the password.
+- Acceptance criteria:
+  - [x] With `DJANGO_SHOW_DEMO_LOGIN=1` the login page shows the `demo` sign-in; otherwise it shows nothing.
+  - [x] The password is not stored in the repository.
