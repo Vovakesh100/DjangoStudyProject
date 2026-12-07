@@ -80,7 +80,9 @@ Create no staff or superuser account on a public demo database.
 
 ## Live demo
 
-How to put the demo on PythonAnywhere is in `docs/DEPLOY.md`.
+https://vovakesh100.pythonanywhere.com/
+
+Sign in as `demo`; ask the owner for the password. Registration is closed. How the demo is deployed, updated and reset is in `docs/DEPLOY.md`.
 
 ## Checks
 

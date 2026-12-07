@@ -13,7 +13,7 @@ Portfolio demo: synthetic data only. No real people, no real personal data, no r
 - Django 6.0.11 (`requirements.txt`), Python 3.12 or newer.
 - One app, `main`: accounts, profiles, posts, friends, a friends feed, comments, likes, and the `seed_demo` command.
 - Security settings are read from the environment; registration is closed in production unless `DJANGO_REGISTRATION_OPEN=1`.
-- Live demo: PythonAnywhere (`docs/DEPLOY.md`), not deployed yet.
+- Live demo: https://vovakesh100.pythonanywhere.com/ on PythonAnywhere (`docs/DEPLOY.md`).
 
 The order of features is defined by the Tech Lead in `docs/TASKS.md`. Do not start a feature that is not in that file.
 
