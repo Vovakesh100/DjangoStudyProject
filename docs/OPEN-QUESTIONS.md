@@ -77,7 +77,7 @@ Entry format:
 
 
 ## OQ-07: Where is the live demo hosted?
-- Status: open
+- Status: answered
 - Needs owner: yes (new dependencies, a hosting account and secrets)
 - Options (prices and limits must be checked on the provider's site before choosing):
   1. PythonAnywhere. Free tier at the time of writing, keeps the SQLite file, provides HTTPS and serves static files, so no new runtime dependency. Data reset: delete `db.sqlite3`, run `migrate` and `seed_demo`.
@@ -85,4 +85,4 @@ Entry format:
   3. A small VPS. Paid, most setup work (web server, certificate, updates), full control.
 - Recommendation: Option 1. It needs the least code and no new dependency.
 - Also decide before going public: there is no rate limit on login.
-- Answer:
+- Answer: Option 1, PythonAnywhere (owner, 2026-12-07). Steps are in `docs/DEPLOY.md`. No login rate limit (Tech Lead): on the demo only `demo` can log in, its password is meant to be shared, and there is no staff account, so guessing a password gains nothing. Revisit if registration opens or real accounts appear.
