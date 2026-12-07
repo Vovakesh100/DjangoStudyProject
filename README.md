@@ -1,6 +1,6 @@
 # DjangoStudyProject
 
-A learning project in Django 6.0 that shows practical Django skills. The target is a small social network (accounts, profiles, posts, feed, comments, likes, friends). Currently there is one app, `main`, with user accounts: registration (`/accounts/register/`, can be closed), login (`/accounts/login/`) and logout, and user profiles: view (`/users/<username>/`, signed-in users only) and edit your own (`/profile/edit/`), and posts: write them on your own profile, open one (`/posts/<id>/`), and edit or delete your own, and friends: the People page (`/people/`) and profiles let you send, cancel, accept, decline and remove friend requests, and a feed (`/`, signed-in users only) of your own and your friends' posts, newest first, 20 per page, with a new-post form, and comments: any signed-in user can comment on a post from its page and delete their own comments; each post shows its comment count, and likes: any signed-in user can like a post once and unlike it; each post shows its like count. All data is synthetic.
+A learning project in Django 6.0: a small social network with accounts, profiles, posts, a friends feed, comments and likes. All data is synthetic.
 
 Rules for contributors and AI agents are in `CLAUDE.md`; the task list is in `docs/TASKS.md`.
 
@@ -40,6 +40,8 @@ With debug off, the project redirects HTTP to HTTPS, sets secure cookies, HSTS (
 
 ## Run locally
 
+Needs Python 3.12 or newer.
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate
@@ -60,9 +62,21 @@ Set `DJANGO_DEMO_PASSWORD` in `.env`, load it as above, then:
 python manage.py seed_demo
 ```
 
-It creates the `demo` account and invented users with profiles, posts, comments, likes, friends of `demo` and one pending friend request. Only `demo` can log in, and no account is staff. It is safe to run again: nothing is duplicated, and the `demo` password is reset to the variable's value.
+It creates the `demo` account, whose password is the value of `DJANGO_DEMO_PASSWORD`, and invented users with profiles, posts, comments, likes, friends of `demo` and one pending friend request. Only `demo` can log in, and no account is staff. It is safe to run again: nothing is duplicated, and the `demo` password is reset to the variable's value.
 
 Run it only on a fresh or demo-only database. An existing non-staff `demo` account gets its password reset, and the command stops, changing nothing, if one of the invented usernames belongs to an account with a password. If a seeded post or comment has been edited, a rerun adds the original again.
+
+### Reset the demo
+
+Running `seed_demo` again is not a reset: everything visitors wrote or changed stays. To start over, stop the site, then, with `.env` loaded:
+
+```bash
+rm db.sqlite3
+python manage.py migrate
+python manage.py seed_demo
+```
+
+Create no staff or superuser account on a public demo database.
 
 ## Checks
 
