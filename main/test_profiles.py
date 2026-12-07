@@ -76,11 +76,11 @@ class ProfileTests(SecureTestCase):
         response = self.client.get(reverse('index'))
         self.assertContains(response, f'href="{reverse("profile", args=["alice"])}"')
 
-    def test_profile_page_recreates_a_deleted_profile(self):
+    def test_profile_page_works_without_a_row_and_creates_none(self):
         Profile.objects.filter(user=self.alice).delete()
         response = self.client.get(reverse('profile', args=['alice']))
         self.assertEqual(response.status_code, 200)
-        self.assertTrue(Profile.objects.filter(user=self.alice).exists())
+        self.assertFalse(Profile.objects.filter(user=self.alice).exists())
 
     def test_bio_is_a_textarea_and_keeps_its_lines(self):
         self.assertContains(self.client.get(reverse('profile_edit')), '<textarea name="bio"')

@@ -44,7 +44,8 @@ def register(request):
 @require_safe
 def profile(request, username):
     owner = get_object_or_404(User, username=username, is_active=True)
-    shown, _ = Profile.objects.get_or_create(user=owner)
+    # Not get_or_create: a GET must not write.
+    shown = Profile.objects.filter(user=owner).first() or Profile(user=owner)
     posts = shown.user.posts.for_display(request.user)
     return render(request, 'main/profile.html',
                   {'profile': shown, 'posts': posts, 'form': PostForm(),
