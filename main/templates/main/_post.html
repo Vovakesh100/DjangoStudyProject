@@ -1,23 +1,25 @@
-<article>
-    <p>
+<article class="post">
+    <p class="meta">
         <a href="{% url 'profile' post.author.username %}">{{ post.author.profile.display_name|default:post.author.username }}</a>
         &middot;
         <a href="{% url 'post_detail' post.pk %}"><time datetime="{{ post.created_at|date:'c' }}">{{ post.created_at|date:'j M Y, H:i' }} UTC</time></a>
     </p>
     <p>{{ post.text|linebreaksbr }}</p>
+    <div class="actions">
     <p><a href="{% url 'post_detail' post.pk %}">{{ post.comment_count }} comment{{ post.comment_count|pluralize }}</a></p>
     <p>{{ post.like_count }} like{{ post.like_count|pluralize }}</p>
     <form method="post" action="{% if post.liked %}{% url 'post_unlike' post.pk %}{% else %}{% url 'post_like' post.pk %}{% endif %}">
         {% csrf_token %}
         {# Empty on a re-rendered POST page, whose URL does not accept the GET after the redirect. #}
         <input type="hidden" name="next" value="{% if request.method == 'GET' %}{{ request.get_full_path }}{% endif %}">
-        <button type="submit">{% if post.liked %}Unlike{% else %}Like{% endif %}</button>
+        <button type="submit" class="button-secondary">{% if post.liked %}Unlike{% else %}Like{% endif %}</button>
     </form>
     {% if post.author == user %}
     <p><a href="{% url 'post_edit' post.pk %}">Edit post</a></p>
     <form method="post" action="{% url 'post_delete' post.pk %}">
         {% csrf_token %}
-        <button type="submit">Delete post</button>
+        <button type="submit" class="button-secondary">Delete post</button>
     </form>
     {% endif %}
+    </div>
 </article>

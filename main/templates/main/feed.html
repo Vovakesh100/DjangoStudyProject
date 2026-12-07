@@ -8,10 +8,10 @@
     {% for post in page_obj %}
     {% include 'main/_post.html' %}
     {% empty %}
-    <p>No posts yet. <a href="{% url 'people' %}">Find people</a> to add as friends.</p>
+    <p class="empty">No posts yet. <a href="{% url 'people' %}">Find people</a> to add as friends.</p>
     {% endfor %}
     {% if page_obj.has_other_pages %}
-    <nav aria-label="Pagination">
+    <nav class="pagination" aria-label="Pagination">
         {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Previous page</a>{% endif %}
         <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
         {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next page</a>{% endif %}

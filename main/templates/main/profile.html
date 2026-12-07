@@ -3,15 +3,21 @@
 {% block title %}{{ profile.user.username }}{% endblock %}
 
 {% block content %}
+    <div class="profile-header">
     <span class="avatar" aria-hidden="true">{{ profile.initials }}</span>
+    <div>
     <h1>{{ profile.display_name|default:profile.user.username }}</h1>
-    <p>@{{ profile.user.username }}</p>
+    <p class="meta">@{{ profile.user.username }}</p>
+    </div>
+    </div>
     {% if profile.bio %}<p>{{ profile.bio }}</p>{% endif %}
     {% if profile.city %}<p>City: {{ profile.city }}</p>{% endif %}
     {% if profile.user == user %}
     <p><a href="{% url 'profile_edit' %}">Edit profile</a></p>
     {% else %}
+    <div class="actions">
     {% include 'main/_friend_actions.html' with person=profile.user %}
+    </div>
     {% endif %}
     <h2>Posts</h2>
     {% if profile.user == user %}
@@ -20,6 +26,6 @@
     {% for post in posts %}
     {% include 'main/_post.html' %}
     {% empty %}
-    <p>No posts yet.</p>
+    <p class="empty">No posts yet.</p>
     {% endfor %}
 {% endblock %}

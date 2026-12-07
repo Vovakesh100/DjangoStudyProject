@@ -6,28 +6,32 @@
     <h1>People</h1>
     {% if incoming %}
     <h2>Friend requests</h2>
-    <ul>
+    <ul class="people">
         {% for person in incoming %}
-        <li>
+        <li class="person">
             <a href="{% url 'profile' person.username %}">{{ person.profile.display_name|default:person.username }}</a>
+            <div class="actions">
             {% include 'main/_friend_actions.html' with relation=person.relation %}
+            </div>
         </li>
         {% endfor %}
     </ul>
     <h2>Everyone</h2>
     {% endif %}
-    <ul>
+    <ul class="people">
         {% for person in people %}
-        <li>
+        <li class="person">
             <a href="{% url 'profile' person.username %}">{{ person.profile.display_name|default:person.username }}</a>
+            <div class="actions">
             {% if person.relation == 'received' %}
-            <p>Sent you a friend request, see above.</p>
+            <p class="status">Sent you a friend request, see above.</p>
             {% else %}
             {% include 'main/_friend_actions.html' with relation=person.relation %}
             {% endif %}
+            </div>
         </li>
         {% empty %}
-        <li>No other users yet.</li>
+        <li class="empty">No other users yet.</li>
         {% endfor %}
     </ul>
 {% endblock %}
