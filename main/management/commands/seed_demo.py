@@ -92,8 +92,8 @@ class Command(BaseCommand):
             # The oldest match is the seeded one.
             post = Post.objects.filter(author=users[author], text=text).order_by('pk').first()
             if not post:
-                # About a day apart, at varying times of day.
-                age = timedelta(days=len(POSTS) - index, minutes=97 * index)
+                # Over a day apart, so no two share a date; the extra minutes vary the time of day.
+                age = timedelta(days=1, minutes=97) * (len(POSTS) - index)
                 post = self._create_at(now - age, Post, author=users[author], text=text)
             for name in likers:
                 Like.objects.get_or_create(post=post, user=users[name])
