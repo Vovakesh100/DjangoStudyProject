@@ -5,6 +5,7 @@ from unittest import mock
 from django.contrib.auth.models import User
 from django.core.management import CommandError, call_command
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.crypto import get_random_string
 
 from .models import Comment, Friendship, Like, Post, friend_ids
@@ -45,6 +46,20 @@ class SeedDemoTests(SecureTestCase):
         seed(self.password)
         self.assertEqual(counts(), first)
 
+    def test_dates_are_spread_into_the_past_and_kept_on_rerun(self):
+        seed(self.password)
+        posts = list(Post.objects.order_by('pk').values_list('created_at', flat=True))
+        self.assertEqual(len({date.date() for date in posts}), len(posts))
+        self.assertEqual(posts, sorted(posts))
+        for comment in Comment.objects.select_related('post'):
+            self.assertGreater(comment.created_at, comment.post.created_at)
+            self.assertLess(comment.created_at, timezone.now())
+        comments = list(Comment.objects.values_list('created_at', flat=True))
+        seed(self.password)
+        self.assertEqual(list(Post.objects.order_by('pk').values_list('created_at', flat=True)),
+                         posts)
+        self.assertEqual(list(Comment.objects.values_list('created_at', flat=True)), comments)
+
     def test_second_run_keeps_an_accepted_request(self):
         seed(self.password)
         Friendship.objects.filter(accepted=False).update(accepted=True)
@@ -58,6 +73,12 @@ class SeedDemoTests(SecureTestCase):
         usable = [user.username for user in User.objects.all() if user.has_usable_password()]
         self.assertEqual(usable, ['demo'])
         self.assertTrue(User.objects.get(username='demo').check_password(self.password))
+
+    def test_rerun_reactivates_demo(self):
+        seed(self.password)
+        User.objects.filter(username='demo').update(is_active=False)
+        seed(self.password)
+        self.assertTrue(self.client.login(username='demo', password=self.password))
 
     def test_demo_feed_is_not_empty(self):
         seed(self.password)

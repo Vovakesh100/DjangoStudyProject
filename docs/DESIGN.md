@@ -23,6 +23,7 @@ Defined as CSS custom properties in `main.css`. Contrast is calculated with the 
 | `--color-primary-hover` | `#1e3a8a` | link hover | 10.36:1 on surface |
 | `--color-header` | `#1e293b` | header background | white text 14.63:1 |
 | `--color-focus-on-dark` | `#fbbf24` | focus ring in header | 8.76:1 on header |
+| `--color-danger` | `#b91c1c` | form errors and invalid fields | 6.47:1 on surface |
 
 The old pink background (`deeppink`) is removed.
 
@@ -49,8 +50,21 @@ Scale in pixels: 4, 8, 16, 24, 32 (`--space-1` to `--space-5`). Border radius 8p
 - **Content card** (`.content`): white surface with a border, centred, holds the page.
 - **Navigation** (`.nav`): horizontal list of links that wraps; a border separates it from the page body.
 - **Links**: always underlined, so links are not told apart by colour alone. Hover darkens the colour.
-- **Focus**: links show a 3px outline with a 2px offset on `:focus-visible`; the header uses the yellow ring.
+- **Focus**: every link, button and field shows a 3px outline with a 2px offset on `:focus-visible`; the header uses the yellow ring.
 - **Avatar** (`.avatar`): 64px circle with up to two initials, white on the header colour (14.63:1). Hidden from screen readers, since the name is next to it.
+- **Fields**: full width, label above, border in `--color-muted` so the field edge is visible. Help text is small and muted. The post composer (`.compose`) is a shorter textarea.
+- **Errors** (`.errorlist`, `[aria-invalid="true"]`): the message text with a 4px bar and bold weight; the invalid field gets a 2px border.
+- **Buttons**: filled primary for the main action (white text 6.7:1). `.button-secondary` (and the nav's "Log out") is outlined, for like, delete, decline, cancel and remove.
+- **Action row** (`.actions`): wrapping row of links, counts, status text and buttons.
+- **Delete confirmation** (`.confirm`): a native `<details>`; the "Delete post" summary opens a warning and a "Yes, delete" button. Works with the keyboard and without JavaScript.
+- **Post** (`.post`): bordered card with an author and time line (`.meta`), the text and an action row.
+- **Comment** (`.comment`): tinted block with a left bar; muted text on it 6.96:1, links 6.19:1.
+- **People list** (`.people`, `.person`): rows with the name and the friend actions, divided by borders.
+- **Profile header** (`.profile-header`): avatar beside the name and `@username`.
+- **Status and empty text** (`.status`, `.empty`): muted; the words carry the meaning.
+- **Pagination** (`.pagination`): centred row under a divider.
+- **Wrapping**: `overflow-wrap: anywhere` on the body, so long words and usernames never widen the page.
+- **Messages**: the site does not emit Django messages, so there is no component for them.
 
 ## Breakpoints
 

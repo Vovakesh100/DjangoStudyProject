@@ -11,9 +11,9 @@ Portfolio demo: synthetic data only. No real people, no real personal data, no r
 ## Current state
 
 - Django 6.0.11 (`requirements.txt`), Python 3.12 or newer.
-- One app, `main`, with two template pages (`/` and `/new`) on a shared layout and a navigation include.
-- Security settings are read from the environment, each page has one `<title>`, tests exist and the design from `docs/DESIGN.md` is applied.
-- No models yet. The approved design and plan are in `docs/superpowers/`.
+- One app, `main`: accounts, profiles, posts, friends, a friends feed, comments, likes, and the `seed_demo` command.
+- Security settings are read from the environment; registration is closed in production unless `DJANGO_REGISTRATION_OPEN=1`.
+- Open: hosting for the live demo (OQ-07).
 
 The order of features is defined by the Tech Lead in `docs/TASKS.md`. Do not start a feature that is not in that file.
 

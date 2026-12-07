@@ -42,8 +42,8 @@ Scenarios that register users need registration open: `DJANGO_DEBUG=1` or `DJANG
   2. Press "My profile", type two lines of made-up text and press "Publish".
   3. Press "Edit post", change the text and save.
   4. Log out, log in as the first user and open the address of that post.
-  5. Log in again as the second user and press "Delete post".
-- Expected result: step 2 shows the post on your profile with both lines. Step 3 opens the post with the new text. Step 4 shows the post without "Edit post" or "Delete post". Step 5 removes the post from your profile.
+  5. Log in again as the second user, press "Delete post", then "Yes, delete".
+- Expected result: step 2 shows the post on your profile with both lines. Step 3 opens the post with the new text. Step 4 shows the post without "Edit post" or "Delete post". In step 5, "Delete post" only opens the confirmation; "Yes, delete" removes the post from your profile.
 
 ## SC-04: Send, accept and remove a friend request
 - Page or feature: `/people/`, `/users/<username>/` (TASK-08)
@@ -60,7 +60,7 @@ Scenarios that register users need registration open: `DJANGO_DEBUG=1` or `DJANG
 - Steps:
   1. Register three made-up users and publish one post as each.
   2. Make the first and the third user friends, and send a request from the second user to the third without accepting it.
-  3. Log in as the third user and press "main page" in the navigation.
+  3. Log in as the third user and press "Feed" in the navigation.
   4. Publish 20 more posts, open `/` and press "Next page", then "Previous page".
   5. Log out and open `/`.
 - Expected result: step 3 shows the posts of the third and the first user, newest first, and not the second user's. Step 4 shows 20 posts per page and the links move between the two pages. Step 5 opens the login page. A user with no posts and no friends sees "Find people", which opens the People page.

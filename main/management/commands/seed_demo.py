@@ -1,4 +1,5 @@
 import os
+from datetime import timedelta
 
 from django.contrib.auth.hashers import make_password
 from django.contrib.auth.models import User
@@ -6,6 +7,7 @@ from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
+from django.utils import timezone
 
 from main.models import Comment, Friendship, Like, Post, Profile
 
@@ -76,7 +78,8 @@ class Command(BaseCommand):
         if demo.is_staff or demo.is_superuser:
             raise CommandError('The existing "demo" account is staff; nothing was changed.')
         demo.set_password(password)
-        demo.save(update_fields=['password'])
+        demo.is_active = True
+        demo.save(update_fields=['password', 'is_active'])
 
         for name in (*FRIENDS, PENDING):
             # The pair may already exist in either direction.
@@ -84,18 +87,30 @@ class Command(BaseCommand):
                 Friendship.objects.create(from_user=users[name], to_user=demo,
                                           accepted=name in FRIENDS)
 
-        for author, text, likers, comments in POSTS:
+        now = timezone.now()
+        for index, (author, text, likers, comments) in enumerate(POSTS):
             # Not get_or_create: demo visitors can duplicate a seeded text.
             # The oldest match is the seeded one.
-            post = (Post.objects.filter(author=users[author], text=text).order_by('pk').first()
-                    or Post.objects.create(author=users[author], text=text))
+            post = Post.objects.filter(author=users[author], text=text).order_by('pk').first()
+            if not post:
+                # Over a day apart, so no two share a date; the extra minutes vary the time of day.
+                age = timedelta(days=1, minutes=97) * (len(POSTS) - index)
+                post = self._create_at(now - age, Post, author=users[author], text=text)
             for name in likers:
                 Like.objects.get_or_create(post=post, user=users[name])
-            for name, comment in comments:
+            for hours, (name, comment) in enumerate(comments, 1):
                 if not Comment.objects.filter(post=post, author=users[name], text=comment).exists():
-                    Comment.objects.create(post=post, author=users[name], text=comment)
+                    self._create_at(min(post.created_at + timedelta(hours=2 * hours), now),
+                                    Comment, post=post, author=users[name], text=comment)
 
         self.stdout.write(self.style.SUCCESS('Demo data is ready. Log in as "demo".'))
+
+    def _create_at(self, when, model, **fields):
+        obj = model.objects.create(**fields)
+        # auto_now_add ignores a value given to create().
+        model.objects.filter(pk=obj.pk).update(created_at=when)
+        obj.created_at = when
+        return obj
 
     def _user(self, username, display_name, city, bio):
         user, created = User.objects.get_or_create(

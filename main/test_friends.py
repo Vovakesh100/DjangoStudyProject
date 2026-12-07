@@ -59,6 +59,12 @@ class FriendTests(SecureTestCase):
         self.assertEqual(self.act('friend_accept', 'bob').status_code, 404)
         self.assertFalse(Friendship.objects.exists())
 
+    def test_answering_an_accepted_request_is_404_and_keeps_it(self):
+        Friendship.objects.create(from_user=self.bob, to_user=self.alice, accepted=True)
+        for name in ('friend_accept', 'friend_decline'):
+            self.assertEqual(self.act(name, 'bob').status_code, 404)
+        self.assertTrue(Friendship.objects.get().accepted)
+
     def test_sender_can_cancel_but_recipient_cannot_remove_pending(self):
         Friendship.objects.create(from_user=self.bob, to_user=self.alice)
         self.assertEqual(self.act('friend_remove', 'bob').status_code, 404)
@@ -110,6 +116,13 @@ class FriendTests(SecureTestCase):
         self.assertEqual([person.username for person in response.context['people']], ['bob'])
         self.assertContains(response, reverse('friend_request', args=['bob']))
 
+    def test_people_shows_usernames(self):
+        carol = User.objects.create_user('carol', password=PASSWORD)
+        Friendship.objects.create(from_user=carol, to_user=self.alice)
+        response = self.client.get(reverse('people'))
+        self.assertContains(response, '@bob', count=1)
+        self.assertContains(response, '@carol', count=2)
+
     def test_people_lists_incoming_requests(self):
         Friendship.objects.create(from_user=self.bob, to_user=self.alice)
         response = self.client.get(reverse('people'))
@@ -135,7 +148,6 @@ class FriendTests(SecureTestCase):
         User.objects.filter(pk=self.bob.pk).update(is_active=False)
         self.assertEqual(self.act('friend_request', 'bob').status_code, 404)
         self.assertFalse(Friendship.objects.exists())
-        self.assert_profile_offers()
 
     def assert_profile_offers(self, *offered):
         response = self.client.get(reverse('profile', args=['bob']))

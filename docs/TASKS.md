@@ -171,11 +171,11 @@ Checks required for every PR (from `CLAUDE.md`): `python manage.py check --deplo
   - [ ] The demo is reachable and its data can be reset.
 
 ## TASK-14: Visual polish and README screenshots
-- Status: todo
+- Status: done
 - Role: Designer
 - Branch: task/task-14-polish
 - Goal: Style the new pages and show them in the README.
 - Acceptance criteria:
-  - [ ] Forms, buttons, posts, avatars and the People list follow `docs/DESIGN.md`.
-  - [ ] The scenarios pass at desktop and 375px width.
-  - [ ] `README.md` has screenshots and a feature list.
+  - [x] Forms, buttons, posts, avatars and the People list follow `docs/DESIGN.md`.
+  - [x] The scenarios pass at desktop and 375px width.
+  - [x] `README.md` has screenshots and a feature list.

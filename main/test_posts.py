@@ -25,6 +25,22 @@ class PostTests(SecureTestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(Post.objects.count(), 1)
 
+    def test_crlf_text_at_the_limit_is_accepted(self):
+        self.client.post(reverse('post_create'), {'text': 'x' * 1998 + '\r\ny'})
+        self.assertTrue(Post.objects.filter(text='x' * 1998 + '\ny').exists())
+
+    def test_publish_returns_to_the_sending_page(self):
+        feed = 'https://testserver' + reverse('index')
+        own_profile = reverse('profile', args=['alice'])
+        new_post = 'https://testserver' + reverse('post_create')
+        # The last two: another site, and a resend from the error page of post_create itself.
+        for referer, target in ((feed, feed), ('https://example.com/', own_profile),
+                                (new_post, own_profile)):
+            with self.subTest(referer=referer):
+                response = self.client.post(reverse('post_create'), {'text': 'Hi'},
+                                            HTTP_REFERER=referer)
+                self.assertEqual(response.url, target)
+
     def test_author_can_edit_and_delete(self):
         own = Post.objects.create(author=self.alice, text='a')
         self.client.post(reverse('post_edit', args=[own.pk]), {'text': 'b'})
@@ -52,7 +68,12 @@ class PostTests(SecureTestCase):
     def test_post_without_csrf_token_is_rejected(self):
         client = SecureClient(enforce_csrf_checks=True)
         client.force_login(self.alice)
-        self.assertEqual(client.post(reverse('post_create'), {'text': 'x'}).status_code, 403)
+        own = Post.objects.create(author=self.alice, text='a')
+        for url in (reverse('post_create'), reverse('post_edit', args=[own.pk]),
+                    reverse('post_delete', args=[own.pk])):
+            with self.subTest(url=url):
+                self.assertEqual(client.post(url, {'text': 'x'}).status_code, 403)
+        self.assertEqual(list(self.alice.posts.values_list('text', flat=True)), ['a'])
 
     def test_pages_require_login(self):
         self.client.logout()
@@ -78,3 +99,15 @@ class PostTests(SecureTestCase):
         self.assertContains(response, f'action="{reverse("post_create")}"')
         self.assertContains(response, f'href="{reverse("post_edit", args=[own.pk])}"')
         self.assertContains(response, f'action="{reverse("post_delete", args=[own.pk])}"')
+
+    def test_delete_is_behind_a_confirmation(self):
+        own = Post.objects.create(author=self.alice, text='a')
+        response = self.client.get(reverse('post_detail', args=[own.pk]))
+        self.assertContains(response, '<summary>Delete post</summary>')
+        self.assertContains(response, 'Yes, delete</button>')
+
+    def test_post_and_comment_boxes_have_their_own_labels(self):
+        response = self.client.get(reverse('post_detail', args=[self.post.pk]))
+        self.assertContains(response, '>Comment:</label>')
+        self.assertContains(response, '<textarea name="text"')
+        self.assertContains(self.client.get(reverse('index')), '>Post text:</label>')

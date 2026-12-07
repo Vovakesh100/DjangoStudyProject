@@ -62,9 +62,31 @@ class ProfileTests(SecureTestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(Profile.objects.get(user=self.alice).bio, '')
 
+    def test_edit_recreates_a_deleted_profile(self):
+        Profile.objects.filter(user=self.alice).delete()
+        self.assertEqual(self.client.get(reverse('profile_edit')).status_code, 200)
+        self.client.post(reverse('profile_edit'), {'bio': 'Back'})
+        self.assertEqual(Profile.objects.get(user=self.alice).bio, 'Back')
+
+    def test_crlf_bio_at_the_limit_is_accepted(self):
+        self.client.post(reverse('profile_edit'), {'bio': 'x' * 298 + '\r\ny'})
+        self.assertEqual(Profile.objects.get(user=self.alice).bio, 'x' * 298 + '\ny')
+
     def test_nav_links_to_own_profile(self):
         response = self.client.get(reverse('index'))
         self.assertContains(response, f'href="{reverse("profile", args=["alice"])}"')
+
+    def test_profile_page_works_without_a_row_and_creates_none(self):
+        Profile.objects.filter(user=self.alice).delete()
+        response = self.client.get(reverse('profile', args=['alice']))
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(Profile.objects.filter(user=self.alice).exists())
+
+    def test_bio_is_a_textarea_and_keeps_its_lines(self):
+        self.assertContains(self.client.get(reverse('profile_edit')), '<textarea name="bio"')
+        Profile.objects.filter(user=self.alice).update(bio='one\ntwo')
+        response = self.client.get(reverse('profile', args=['alice']))
+        self.assertContains(response, 'one<br>two')
 
     def test_migration_creates_missing_profiles(self):
         Profile.objects.filter(user=self.bob).delete()
