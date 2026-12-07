@@ -24,6 +24,7 @@ names = [
     'CSRF_COOKIE_SECURE', 'SECURE_HSTS_SECONDS',
     'SECURE_HSTS_INCLUDE_SUBDOMAINS', 'SECURE_CONTENT_TYPE_NOSNIFF',
     'SECURE_REFERRER_POLICY', 'X_FRAME_OPTIONS', 'REGISTRATION_OPEN',
+    'DEMO_LOGIN_PASSWORD',
 ]
 data = {n: getattr(settings, n) for n in names}
 data['validators'] = len(settings.AUTH_PASSWORD_VALIDATORS)
@@ -161,6 +162,25 @@ class RegistrationFlagTests(SimpleTestCase):
 
     def test_open_with_debug_on(self):
         self.assertIs(self.registration_open(DJANGO_DEBUG='1'), True)
+
+
+class DemoLoginHintFlagTests(SimpleTestCase):
+    def hint(self, **env_vars):
+        data = load_settings(
+            DJANGO_SECRET_KEY=TEST_KEY,
+            DJANGO_ALLOWED_HOSTS='localhost',
+            DJANGO_DEMO_PASSWORD='invented-value',
+            **env_vars,
+        )
+        return data['DEMO_LOGIN_PASSWORD']
+
+    def test_password_is_not_exposed_without_the_flag(self):
+        for env_vars in ({}, {'DJANGO_SHOW_DEMO_LOGIN': 'true'}, {'DJANGO_DEBUG': '1'}):
+            with self.subTest(env_vars=env_vars):
+                self.assertEqual(self.hint(**env_vars), '')
+
+    def test_password_is_exposed_for_exactly_one(self):
+        self.assertEqual(self.hint(DJANGO_SHOW_DEMO_LOGIN='1'), 'invented-value')
 
 
 class ProductionSettingsTests(SimpleTestCase):

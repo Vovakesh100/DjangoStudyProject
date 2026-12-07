@@ -29,6 +29,14 @@ In `nano`, type the demo password after `DJANGO_DEMO_PASSWORD=`, inside single q
 
 Do not set `DJANGO_DEBUG` or `DJANGO_REGISTRATION_OPEN`.
 
+To show the `demo` sign-in on the login page, so that visitors need no message from you:
+
+```bash
+echo 'DJANGO_SHOW_DEMO_LOGIN=1' >> .env
+```
+
+The page reads the password from `.env`. After changing the password, run `seed_demo` and press "Reload", otherwise the page and the account disagree.
+
 ## 4. Database and static files
 
 ```bash
