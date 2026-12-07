@@ -223,6 +223,10 @@ button:hover {
 
 /* Confirmation before deleting: the native marker shows whether it is open. */
 
+.confirm[open] {
+    flex-basis: 100%;
+}
+
 .confirm summary {
     color: var(--color-primary);
     font-weight: 600;
